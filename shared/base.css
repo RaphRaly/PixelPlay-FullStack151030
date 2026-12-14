@@ -188,6 +188,20 @@ h1, h2 {
   letter-spacing: 0.12em;
 }
 
+/* ---------- 6b. Double border on every card ----------
+   A second, thinner rectangle drawn INSIDE the card:
+   outline + NEGATIVE outline-offset = a line 8px inside the border,
+   without adding any HTML element. */
+.stat,
+.game-card,
+.score-card,
+.panel-card,
+.auth-card,
+.panel-box {
+  outline: 1px solid rgba(255, 255, 255, 0.07);
+  outline-offset: -8px;
+}
+
 /* ---------- 7. Stat panel (number + label), used on home and game pages ---------- */
 .stat {
   display: flex;
