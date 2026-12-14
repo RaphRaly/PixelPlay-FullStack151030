@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — PixelPlay</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/forms.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo">PixelPlay</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Log in</h1>
+      <p class="auth-subtitle">Welcome back! Your scores are waiting.</p>
+
+      <!-- Shown by the JS when the visitor was sent here from a game -->
+      <p id="login-notice" class="notice" hidden>
+        Want to play and save your scores? Log in!
+      </p>
+
+      <!-- novalidate: we show our own errors under each field (decision L3) -->
+      <form id="login-form" novalidate>
+
+        <div class="form-field">
+          <label for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="login-email-error">
+          <p id="login-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              required
+              aria-describedby="login-password-error">
+            <!-- type="button": clicking the eye must NOT submit the form -->
+            <button type="button" class="toggle-password" id="login-toggle-password"
+                    aria-label="Show password">👁</button>
+          </div>
+          <p id="login-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="login-remember" name="remember">
+          Remember me for 7 days
+        </label>
+
+        <!-- Account-level problems (locked account, wrong credentials) -->
+        <p id="login-form-error" class="form-error" aria-live="polite" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+
+      <p class="auth-switch">
+        No account yet? <a href="../register/register.html">Sign up</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- login/login.js will be added when we write the JavaScript -->
+</body>
+</html>

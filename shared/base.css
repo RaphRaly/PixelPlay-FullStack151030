@@ -1,0 +1,146 @@
+/* ==========================================================
+   base.css — shared by EVERY page of PixelPlay
+   Single source of truth for colors, spacing, buttons,
+   header and footer.
+   ========================================================== */
+
+/* ---------- 1. Design tokens (CSS variables) ---------- */
+:root {
+  /* clean & modern base (≈70%) */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1d2033;
+  --muted: #6b7085;
+  --border: #e4e6ef;
+
+  /* 80s arcade accents (≈15%) — used sparingly */
+  --accent: #ff2e88;      /* neon pink */
+  --accent-2: #00b8d4;    /* arcade cyan */
+  --accent-3: #ffc400;    /* arcade yellow */
+
+  /* feedback */
+  --danger: #e5484d;      /* errors */
+
+  /* soft, rounded shapes (≈15%) */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(29, 32, 51, 0.06);
+  --shadow-hover: 0 8px 24px rgba(29, 32, 51, 0.12);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-arcade: "Courier New", ui-monospace, monospace;
+}
+
+/* ---------- 2. Minimal reset ---------- */
+/* the HTML "hidden" attribute must always win, even over display:flex */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;     /* header / main / footer stacked */
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;                    /* pushes the footer to the bottom */
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+}
+
+/* ---------- 3. Layout helper ---------- */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;   /* logo left, nav right */
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-arcade);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- 6. Small reusable pieces ---------- */
+.accent {
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  padding: 20px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}

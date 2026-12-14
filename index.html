@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelPlay — Retro games in your browser</title>
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+
+  <!-- Top bar: logo on the left, account action on the right -->
+  <header class="site-header">
+    <a href="index.html" class="logo">PixelPlay</a>
+    <nav aria-label="Account">
+      <a href="login/login.html" class="btn btn-primary">Log in</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero: what the site is, in one sentence -->
+    <section class="hero">
+      <h1>Pixel<span class="accent">Play</span></h1>
+      <p>Classic arcade games in your browser. Play, beat your best score, climb the leaderboard.</p>
+    </section>
+
+    <!-- Games: 2 playable, the others "in development" -->
+    <section class="games" aria-labelledby="games-title">
+      <h2 id="games-title">Our games</h2>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">🐍</span>
+          <h3>Snake</h3>
+          <p>Eat the apples, grow longer, don't bite your own tail.</p>
+          <a href="snake/snake.html" class="btn btn-primary">Play</a>
+        </article>
+
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">🔢</span>
+          <h3>2048</h3>
+          <p>Slide the tiles, merge equal numbers, reach 2048.</p>
+          <a href="2048/2048.html" class="btn btn-primary">Play</a>
+        </article>
+
+        <article class="game-card game-card--soon">
+          <span class="game-icon" aria-hidden="true">🃏</span>
+          <h3>Memory</h3>
+          <p>Find all the matching pairs.</p>
+          <span class="badge">In development</span>
+        </article>
+
+        <article class="game-card game-card--soon">
+          <span class="game-icon" aria-hidden="true">❓</span>
+          <h3>Quiz</h3>
+          <p>Test your retro gaming knowledge.</p>
+          <span class="badge">In development</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Leaderboard: one table per game (scores are not comparable between games) -->
+    <section class="leaderboard" aria-labelledby="leaderboard-title">
+      <h2 id="leaderboard-title">Leaderboard</h2>
+
+      <div class="leaderboard-grid">
+        <table class="score-table">
+          <caption>Snake</caption>
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Score</th><th>Date</th></tr>
+          </thead>
+          <tbody id="snake-scores">
+            <tr class="empty-row"><td colspan="4">No scores yet — be the first!</td></tr>
+          </tbody>
+        </table>
+
+        <table class="score-table">
+          <caption>2048</caption>
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Score</th><th>Date</th></tr>
+          </thead>
+          <tbody id="scores-2048">
+            <tr class="empty-row"><td colspan="4">No scores yet — be the first!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- home/home.js will be added when we write the JavaScript -->
+</body>
+</html>
