@@ -16,30 +16,35 @@
    { email, expiresAt }                  // expiresAt en millisecondes (J4)
    ========================================================== */
 
-
 /* ---------- Constantes ---------- */
-// 1. USER_PREFIX = "user:"                (le début de la clé de chaque compte)
-// 2. SESSION_KEY = "session"              (la clé de la session)
-// 3. SESSION_SHORT = 2 heures en millisecondes   (J4)
-// 4. SESSION_LONG  = 7 jours en millisecondes    ("Remember me")
-//    -> écrire le calcul (2 * 60 * 60 * 1000), pas le résultat : on voit ce que ça vaut
 
+const USER_PREFIX = "user:"
+const SESSION_KEY = "session"
+const SESSION_SHORT = 2 * 60 * 60 * 1000
+const SESSION_LONG = 7 * 24 * 60 * 60 * 1000
 
 
 /* ---------- Comptes ---------- */
 
-// getUser(email) : renvoie le compte de cet email, ou null s'il n'existe pas
+// getUser(email) : renvoie le compte correspondant à l'email, ou null s'il n'existe pas
 //   1. lire la case USER_PREFIX + email
 //   2. si la case est vide (null) -> renvoyer null
 //   3. sinon -> transformer le texte en objet (JSON.parse) et le renvoyer
-
-
+function getUser(email) {
+  const data = localStorage.getItem(USER_PREFIX + email);
+  if (data === null) {
+    return null;
+  }
+  return JSON.parse(data);
+}
 
 // saveUser(user) : enregistre (ou remplace) un compte
 //   1. transformer l'objet en texte (JSON.stringify)
 //   2. l'écrire dans la case USER_PREFIX + user.email
-
-
+function saveUser(user) {
+  const data = JSON.stringify(user);
+  localStorage.setItem(USER_PREFIX + user.email, data);
+}
 
 // getAllUsers() : renvoie un tableau avec TOUS les comptes
 //   (sert au classement J6 A et à vérifier qu'un pseudo est libre J2)
@@ -47,6 +52,17 @@
 //   2. pour chaque case du localStorage (localStorage.length, localStorage.key(i)) :
 //        si sa clé commence par USER_PREFIX -> lire le compte et l'ajouter au tableau
 //   3. renvoyer le tableau
+function getAllUsers() {
+  const users = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key.startsWith(USER_PREFIX)) {
+      const user = JSON.parse(localStorage.getItem(key));
+      users.push(user);
+    }
+  }
+  return users;
+}
 
 
 
