@@ -58,7 +58,19 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;          /* both columns get the height of the taller one */
+}
+
+/* left column: title + card; the card grows to the bottom of the column (flex: 1),
+   so it ends at the same line as the 2048 table on the right */
+.my-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.my-activity .panel-card {
+  flex: 1;
 }
 
 .panel-card {
@@ -123,11 +135,4 @@
   padding: 10px 0;
   color: var(--muted);
   font-style: italic;
-}
-
-/* "My activity" is inside a WHITE card: it must not take the white title
-   of the band. 2 classes + 1 tag beats ".band-bottom h2" (1 class + 1 tag). */
-.band-bottom .panel-card h2 {
-  color: var(--text);
-  text-shadow: none;
 }

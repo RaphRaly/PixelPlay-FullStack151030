@@ -89,8 +89,10 @@
       <div class="activity-grid">
 
         <!-- My history: a timeline, newest first (G1) -->
-        <section class="panel-card" aria-labelledby="history-title">
+        <!-- same structure as "Top players": white title outside, card under it -->
+        <section class="my-activity" aria-labelledby="history-title">
           <h2 id="history-title">My activity</h2>
+          <div class="panel-card">
           <!-- The JS adds one <li> per game, e.g.:
                <li class="timeline-item timeline-item--snake">
                  <span class="timeline-game">Snake</span>
@@ -100,6 +102,7 @@
           <ol id="history-list" class="timeline">
             <li class="timeline-empty">No games played yet — pick one above!</li>
           </ol>
+          </div>
         </section>
 
         <!-- Other players: top 5 per game (G2) -->
