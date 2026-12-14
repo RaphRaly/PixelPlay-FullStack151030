@@ -13,8 +13,8 @@
 
 .auth-card {
   width: 100%;
-  max-width: 420px;
-  padding: 32px;
+  max-width: 500px;             /* wider: the padding was doubled */
+  padding: 64px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);

@@ -96,7 +96,7 @@
 /* white box used for every block of the panel */
 .panel-box {
   margin: 0;
-  padding: 16px 20px;
+  padding: 32px 40px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -174,5 +174,5 @@ kbd {
   background: var(--bg);
   border: 1px solid var(--border);
   border-bottom-width: 3px;    /* gives the "physical key" look */
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
