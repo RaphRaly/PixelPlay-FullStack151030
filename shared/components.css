@@ -15,16 +15,18 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  padding: 24px;
-  background: var(--surface);
+  padding: 0 22px 22px;
+  overflow: hidden;              /* the cover image follows the rounded corners */
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .game-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.18);
   box-shadow: var(--shadow-hover);
 }
 
@@ -34,14 +36,26 @@
   color: var(--muted);
 }
 
-.game-icon {
-  font-size: 2rem;
+/* cover: a real picture of the game, edge to edge at the top of the card
+   (negative margins cancel the card padding) */
+.game-cover {
+  display: block;
+  width: calc(100% + 44px);
+  margin: 0 -22px 10px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;              /* fills the box, crops what is too much */
+  border-bottom: 1px solid var(--border);
+}
+
+/* no picture yet for a game in development: diagonal stripes */
+.game-cover--soon {
+  background: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.04) 0 12px, transparent 12px 24px);
 }
 
 /* "In development" cards: visibly not available */
 .game-card--soon {
-  opacity: 0.55;
-  filter: grayscale(1);
+  opacity: 0.6;
 }
 
 .game-card--soon:hover {
@@ -51,12 +65,12 @@
 
 /* ---------- Score tables ---------- */
 /* Each table sits in a card styled like the stat panels:
-   white, rounded, colored top border (pink = Snake, cyan = 2048) */
+   dark card, thin colored line on top (pink = Snake, cyan = 2048) */
 .score-card {
-  padding: 20px;
-  background: var(--surface);
+  padding: 22px;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
+  border-top: 2px solid var(--accent);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -72,9 +86,7 @@
 
 .score-table caption {
   text-align: left;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   padding: 0 0 12px;
 }
 
@@ -88,15 +100,15 @@
 /* light header, same look as the stat labels (small, uppercase, muted) */
 .score-table th {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--border);
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .score-table tbody tr:nth-child(even) {
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .score-table tbody tr:last-child td {

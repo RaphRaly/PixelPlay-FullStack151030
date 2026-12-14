@@ -8,70 +8,56 @@
 @import url("fonts.css");
 
 /* ---------- 1. Design tokens (CSS variables) ---------- */
+/* Dark, calm base like a pro product page; the synthwave colors
+   are kept, but only as ACCENTS (buttons, lines, one word). */
 :root {
-  /* light base, slightly lavender-tinted (≈70%) */
-  --bg: #f7f5fc;
-  --surface: #ffffff;
-  --text: #1c1236;        /* very dark purple instead of black */
-  --muted: #6c6488;
-  --border: #e8e2f4;
+  /* dark base */
+  --bg: #121019;          /* page: almost black, slightly purple */
+  --surface: #1c1926;     /* flat dark surface (inputs, small boxes) */
+  --card: linear-gradient(#221e2d, #1a1723 50%, #17141f);   /* cards: lit from above */
+  --text: #f4f2f8;        /* almost white */
+  --muted: #a19bb2;       /* secondary text */
+  --border: rgba(255, 255, 255, 0.08);   /* very thin light edge */
+  --border-strong: #343044;
 
-  /* synthwave / outrun accents (≈15%) */
+  /* synthwave accents */
   --accent: #ff2a8a;      /* neon magenta */
   --accent-2: #00d4ff;    /* electric cyan */
   --accent-3: #ffb547;    /* sunset orange-yellow */
   --purple: #8a2be2;      /* neon violet */
-  --night: #1a0b3d;       /* night sky (dark panels, footer) */
+  --night: #1a0b3d;       /* night sky (game boards) */
   --night-2: #3a1470;     /* lighter night purple */
   --sunset: linear-gradient(180deg, #ffd166 0%, #ff8c5a 45%, #ff2a8a 100%);
 
-  /* the two big color fades (home hero, leaderboard band, games page).
-     Each one is ONE smooth curve through all the colors (monotone cubic
-     interpolation), then eased at BOTH ends: the color starts and stops
-     changing with zero speed, so no start or end line is visible.
-     41 generated stops.
-     Generated values: keep the stops together. */
-  --fade-top: linear-gradient(
-      180deg,
-      #1a0b3d 0%, #1a0b3d 2.5%, #1a0b3d 5%, #1a0b3e 7.5%,
-      #1b0b3f 10%, #1c0c41 12.5%, #1e0c44 15%, #200d49 17.5%,
-      #230e4c 20%, #250e51 22.5%, #270e55 25%, #290f59 27.5%,
-      #2b105e 30%, #2f1162 32.5%, #321266 35%, #35126a 37.5%,
-      #39146f 40%, #3e1574 42.5%, #441678 45%, #4d177e 47.5%,
-      #561983 50%, #601b89 52.5%, #691c8c 55%, #731e8f 57.5%,
-      #7c208f 60%, #86228e 62.5%, #8f248a 65%, #982687 67.5%,
-      #a22a84 70%, #ac2e83 72.5%, #b83c89 75%, #c65898 77.5%,
-      #d480b1 80%, #e2accd 82.5%, #edcee3 85%, #f3e5f1 87.5%,
-      #f5edf7 90%, #f6f2fa 92.5%, #f7f4fc 95%, #f7f5fc 97.5%,
-      #f7f5fc 100%
-  );
-  --fade-bottom: linear-gradient(
-      180deg,
-      #f7f5fc 0%, #f7f5fc 2.5%, #f7f4fc 5%, #f6f3fa 7.5%,
-      #f5eff8 10%, #f3e8f3 12.5%, #eed5e7 15%, #e5b7d4 17.5%,
-      #d98fbb 20%, #cc67a2 22.5%, #be488f 25%, #b33384 27.5%,
-      #aa2c82 30%, #a12884 32.5%, #992687 35%, #922489 37.5%,
-      #8a228c 40%, #83218e 42.5%, #7b1f8f 45%, #731e8e 47.5%,
-      #6a1c8c 50%, #621a88 52.5%, #591984 55%, #501880 57.5%,
-      #48177b 60%, #411676 62.5%, #3b1471 65%, #36136c 67.5%,
-      #321268 70%, #2e1162 72.5%, #2b105c 75%, #280f57 77.5%,
-      #260e51 80%, #220d4c 82.5%, #200c47 85%, #1d0c43 87.5%,
-      #1c0b40 90%, #1b0b3e 92.5%, #1a0b3d 95%, #1a0b3d 97.5%,
-      #1a0b3d 100%
-  );
+  /* the two color areas: a glow ("spotlight") instead of a full colored band */
+  --fade-top:
+      radial-gradient(ellipse 75% 85% at 50% 115%,
+        rgba(255, 42, 138, 0.50) 0%, rgba(138, 43, 226, 0.28) 40%, transparent 72%),
+      linear-gradient(180deg, #121019 0%, #1a1030 100%);
+  --fade-bottom:
+      radial-gradient(ellipse 60% 70% at 50% 0%,
+        rgba(138, 43, 226, 0.22) 0%, transparent 70%),
+      #121019;
 
   /* feedback */
-  --danger: #e5484d;      /* errors */
+  --danger: #ff5c61;      /* errors (lighter: readable on dark) */
 
-  /* soft, rounded shapes (≈15%) */
-  --radius: 14px;
+  /* shapes and depth */
+  --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 2px 10px rgba(28, 18, 54, 0.07);
-  --shadow-hover: 0 8px 24px rgba(28, 18, 54, 0.14);
-  --glow: 0 0 14px rgba(255, 42, 138, 0.55);   /* neon glow */
+  /* a soft shadow BELOW + a 1px light line on top (inset) = a card lit from above */
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.9);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2rem 3.5rem -1.5rem rgba(0, 0, 0, 1);
 
   --font: "Inter";               /* ONE font for the whole site, no other font */
   --font-display: "Inter";       /* titles: same font, heavier */
+}
+
+/* the browser's own controls (date picker, radios, checkboxes, meter)
+   are drawn in their DARK version, with our pink as their color */
+:root {
+  color-scheme: dark;
+  accent-color: var(--accent);
 }
 
 /* ---------- 2. Minimal reset ---------- */
@@ -113,10 +99,15 @@ main {
    letter-spacing in em: the spacing grows with the size of the title. */
 h1, h2, h3, caption {
   margin: 0 0 0.5em;
-  line-height: 1.2;
+  line-height: 1.15;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+}
+
+/* big titles: letters slightly CLOSER (negative spacing), like product pages */
+h1, h2 {
+  letter-spacing: -0.01em;
 }
 
 /* ---------- 3. Layout helper ---------- */
@@ -132,44 +123,41 @@ h1, h2, h3, caption {
   display: flex;
   justify-content: space-between;   /* logo left, nav right */
   align-items: center;
-  padding: 16px 24px;
-  background: var(--surface);
+  padding: 14px 32px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
+/* "PIXEL" white, "PLAY" in the accent color: one colored word, not a rainbow */
 .logo {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-decoration: none;
-  background: linear-gradient(90deg, var(--accent), var(--purple));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
 
-/* ---------- 5. Buttons ---------- */
+.logo span {
+  color: var(--accent);
+}
+
+/* ---------- 5. Buttons: "pill" shape ---------- */
 .btn {
   display: inline-block;
-  padding: 10px 20px;
-  border: none;
-  border-radius: var(--radius-sm);
+  padding: 9px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   font: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:focus-visible {
-  outline: 3px solid var(--accent-2);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 
@@ -179,7 +167,7 @@ h1, h2, h3, caption {
 }
 
 .btn-primary:hover {
-  box-shadow: var(--glow);
+  background: #ff4f9f;          /* a bit lighter on hover */
 }
 
 /* ---------- 6. Small reusable pieces ---------- */
@@ -189,12 +177,14 @@ h1, h2, h3, caption {
 
 .badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: var(--border);
+  border: 1px solid var(--border-strong);
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
 /* ---------- 7. Stat panel (number + label), used on home and game pages ---------- */
@@ -202,72 +192,72 @@ h1, h2, h3, caption {
   display: flex;
   flex-direction: column-reverse;   /* the number (dd) shows above its label (dt) */
   align-items: center;
-  padding: 20px;
-  background: var(--surface);
+  padding: 22px;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-.stat:nth-child(2) {
-  border-top-color: var(--accent-2);
-}
-
-.stat:nth-child(3) {
-  border-top-color: var(--accent-3);
-}
-
+/* small uppercase label, widely spaced */
 .stat dt {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.14em;
 }
 
 .stat dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
+  margin: 0 0 2px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 /* ---------- 8. Navigation for logged-in pages ---------- */
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 .site-nav a:not(.btn) {
-  color: var(--text);
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
 }
 
-.site-nav a:not(.btn):hover {
-  color: var(--accent);
+.site-nav a:not(.btn):hover,
+.site-nav a[aria-current="page"] {
+  color: var(--text);
 }
 
 .user-chip {
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .user-chip::before {
   content: "● ";
-  color: #1f9d55;              /* green dot = logged in */
+  color: #3ddc84;              /* green dot = logged in */
 }
 
 .btn-ghost {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--text);
 }
 
 /* ---------- 9. Bottom color band (shared by every page) ----------
@@ -280,9 +270,11 @@ h1, h2, h3, caption {
 
 .band-bottom {
   flex: 1;
-  min-height: 220px;
-  padding: 220px 0 64px;
+  min-height: 120px;
+  padding: 96px 0 72px;
+  margin-top: 72px;
   background: var(--fade-bottom);
+  border-top: 1px solid var(--border);
 }
 
 /* empty band: only a decorative fade before the footer */
@@ -290,17 +282,20 @@ h1, h2, h3, caption {
   padding: 0;
 }
 
-.band-bottom h2 {
-  color: #fff;
-  text-shadow: 0 0 14px rgba(255, 42, 138, 0.6);
+/* on the form and game pages the band is only empty space before the footer */
+.band-bottom--end {
+  min-height: 48px;
+  margin-top: 0;
+  background: none;
+  border-top: none;
 }
 
 /* ---------- 10. Footer ---------- */
 .site-footer {
-  padding: 20px 24px;
+  padding: 24px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  background: var(--night);
-  border-top: 2px solid var(--accent);   /* thin neon line */
+  color: var(--muted);
+  font-size: 0.85rem;
+  background: #0d0b12;
+  border-top: 1px solid var(--border);
 }

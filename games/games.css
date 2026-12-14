@@ -4,9 +4,10 @@
 
 /* ---------- Profile band: same fade as the home hero ---------- */
 .profile-band {
-  padding: 96px 0 160px;
-  color: #fff;
+  padding: 80px 0 150px;
+  color: var(--text);
   background: var(--fade-top);
+  border-bottom: 1px solid rgba(255, 42, 138, 0.45);
 }
 
 .profile-band h1 {
@@ -15,12 +16,9 @@
   font-weight: 800;
 }
 
-/* the player's name in the sunset gradient, like "PLAY" on the home page */
+/* the player's name in the accent color, like "PLAY" on the home page */
 #profile-name {
-  background: var(--sunset);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .profile-stats {
@@ -77,7 +75,7 @@
   padding: 20px 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--purple);
+  border-top: 2px solid var(--purple);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }

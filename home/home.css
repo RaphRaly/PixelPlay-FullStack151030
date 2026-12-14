@@ -5,42 +5,37 @@
 /* ---------- Hero: synthwave colors, fading into the page ---------- */
 .hero {
   text-align: center;
-  padding: 96px 24px 260px;      /* bottom room: the stats band overlaps it */
-  color: #fff;
-  /* ONE eased gradient: night sky -> sunset -> page color.
-     The stops follow ONE smooth curve through all the colors (monotone
-     cubic interpolation), so the fade has no visible start, end or band. Generated stops: keep them together. */
+  padding: 110px 24px 200px;     /* bottom room: the stats band overlaps it */
+  color: var(--text);
+  /* dark sky with a pink/purple glow rising from the bottom ("horizon") */
   background: var(--fade-top);
+  border-bottom: 1px solid rgba(255, 42, 138, 0.45);   /* thin accent line, like a horizon */
 }
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: 4.2rem;
+  font-size: 5.5rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 18px rgba(255, 42, 138, 0.6);   /* neon glow */
+  line-height: 1;
+  letter-spacing: -0.03em;       /* huge title: letters tight together */
 }
 
-/* "Play" written with the sunset gradient */
+/* "PLAY" in the accent color (solid, no glow) */
 .hero h1 .accent {
-  background: var(--sunset);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .hero p {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 1.3rem;
-  font-weight: 500;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 400;
   max-width: 560px;
   margin: 0 auto;
 }
 
 /* ---------- Stats band (overlaps the bottom of the hero) ---------- */
 .stats {
-  margin: -150px 0 48px;          /* negative top margin: pulls the band up onto the hero */
+  margin: -60px 0 56px;          /* negative top margin: pulls the band up onto the hero */
 }
 
 .stats-list {
