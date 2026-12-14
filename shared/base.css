@@ -27,27 +27,37 @@
 
   /* the two big color fades (home hero, leaderboard band, games page).
      Each one is ONE smooth curve through all the colors (monotone cubic
-     interpolation, 26 generated stops): no visible start, end or band.
+     interpolation), then eased at BOTH ends: the color starts and stops
+     changing with zero speed, so no start or end line is visible.
+     41 generated stops.
      Generated values: keep the stops together. */
   --fade-top: linear-gradient(
       180deg,
-      #1a0b3d 0%, #1d0c42 4%, #200d48 8%, #230e4d 12%,
-      #260e53 16%, #280f58 20%, #2b105d 24%, #2f1163 28%,
-      #331268 32%, #37136d 36%, #3d1573 40%, #451679 44%,
-      #501880 48%, #5c1a87 52%, #681c8c 56%, #741e8f 60%,
-      #80208f 64%, #8b238c 68%, #972687 72%, #a32a84 76%,
-      #b02f82 80%, #c0488f 84%, #d279ad 88%, #e4b2d1 92%,
-      #f2e1ef 96%, #f7f5fc 100%
+      #1a0b3d 0%, #1a0b3d 2.5%, #1a0b3d 5%, #1a0b3e 7.5%,
+      #1b0b3f 10%, #1c0c41 12.5%, #1e0c44 15%, #200d49 17.5%,
+      #230e4c 20%, #250e51 22.5%, #270e55 25%, #290f59 27.5%,
+      #2b105e 30%, #2f1162 32.5%, #321266 35%, #35126a 37.5%,
+      #39146f 40%, #3e1574 42.5%, #441678 45%, #4d177e 47.5%,
+      #561983 50%, #601b89 52.5%, #691c8c 55%, #731e8f 57.5%,
+      #7c208f 60%, #86228e 62.5%, #8f248a 65%, #982687 67.5%,
+      #a22a84 70%, #ac2e83 72.5%, #b83c89 75%, #c65898 77.5%,
+      #d480b1 80%, #e2accd 82.5%, #edcee3 85%, #f3e5f1 87.5%,
+      #f5edf7 90%, #f6f2fa 92.5%, #f7f4fc 95%, #f7f5fc 97.5%,
+      #f7f5fc 100%
   );
   --fade-bottom: linear-gradient(
       180deg,
-      #f7f5fc 0%, #f2e5f1 4%, #e7bcd7 8%, #d789b7 12%,
-      #c65798 16%, #b63685 20%, #ab2c82 24%, #a02884 28%,
-      #962588 32%, #8d238b 36%, #84218e 40%, #7a1f8f 44%,
-      #701d8e 48%, #651b8a 52%, #5a1985 56%, #4f1880 60%,
-      #451679 64%, #3d1573 68%, #37136d 72%, #321267 76%,
-      #2d1160 80%, #291059 84%, #260e52 88%, #220d4b 92%,
-      #1e0c44 96%, #1a0b3d 100%
+      #f7f5fc 0%, #f7f5fc 2.5%, #f7f4fc 5%, #f6f3fa 7.5%,
+      #f5eff8 10%, #f3e8f3 12.5%, #eed5e7 15%, #e5b7d4 17.5%,
+      #d98fbb 20%, #cc67a2 22.5%, #be488f 25%, #b33384 27.5%,
+      #aa2c82 30%, #a12884 32.5%, #992687 35%, #922489 37.5%,
+      #8a228c 40%, #83218e 42.5%, #7b1f8f 45%, #731e8e 47.5%,
+      #6a1c8c 50%, #621a88 52.5%, #591984 55%, #501880 57.5%,
+      #48177b 60%, #411676 62.5%, #3b1471 65%, #36136c 67.5%,
+      #321268 70%, #2e1162 72.5%, #2b105c 75%, #280f57 77.5%,
+      #260e51 80%, #220d4c 82.5%, #200c47 85%, #1d0c43 87.5%,
+      #1c0b40 90%, #1b0b3e 92.5%, #1a0b3d 95%, #1a0b3d 97.5%,
+      #1a0b3d 100%
   );
 
   /* feedback */
@@ -270,8 +280,8 @@ h1, h2, h3, caption {
 
 .band-bottom {
   flex: 1;
-  min-height: 140px;
-  padding: 120px 0 64px;
+  min-height: 220px;
+  padding: 220px 0 64px;
   background: var(--fade-bottom);
 }
 

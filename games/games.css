@@ -4,7 +4,7 @@
 
 /* ---------- Profile band: same fade as the home hero ---------- */
 .profile-band {
-  padding: 48px 0 120px;
+  padding: 96px 0 160px;
   color: #fff;
   background: var(--fade-top);
 }
@@ -37,7 +37,7 @@
 
 /* ---------- Games section ---------- */
 .games {
-  margin-top: 110px;             /* room for the overlapping stat panels */
+  margin-top: 64px;
   margin-bottom: 0;
 }
 
