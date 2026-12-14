@@ -7,11 +7,19 @@
   text-align: center;
   padding: 72px 24px 150px;      /* bottom room: the stats band overlaps it */
   color: #fff;
-  background:
-    /* top layer: the fade into the page color (the "transition") */
-    linear-gradient(180deg, transparent 65%, var(--bg) 100%),
-    /* bottom layer: night sky to sunset */
-    linear-gradient(180deg, var(--night) 0%, var(--night-2) 35%, #7a1f8f 60%, #c2337e 80%);
+  /* ONE eased gradient: night sky -> sunset -> page color.
+     The stops follow ONE smooth curve through all the colors (monotone
+     cubic interpolation), so the fade has no visible start, end or band. Generated stops: keep them together. */
+  background: linear-gradient(
+    180deg,
+    #1a0b3d 0%, #1d0c42 4%, #200d48 8%, #230e4d 12%,
+    #260e53 16%, #280f58 20%, #2b105d 24%, #2f1163 28%,
+    #331268 32%, #37136d 36%, #3d1573 40%, #451679 44%,
+    #501880 48%, #5c1a87 52%, #681c8c 56%, #741e8f 60%,
+    #80208f 64%, #8b238c 68%, #972687 72%, #a32a84 76%,
+    #b02f82 80%, #c0488f 84%, #d279ad 88%, #e4b2d1 92%,
+    #f2e1ef 96%, #f7f5fc 100%
+  );
 }
 
 .hero h1 {
@@ -66,9 +74,17 @@
 .leaderboard-band {
   flex: 1;                       /* fills the space down to the footer */
   padding: 120px 0 64px;
-  background:
-    linear-gradient(180deg, var(--bg) 0%, transparent 35%),
-    linear-gradient(180deg, #c2337e 0%, #7a1f8f 30%, var(--night-2) 60%, var(--night) 100%);
+  /* same technique, reversed: page color -> sunset -> night */
+  background: linear-gradient(
+    180deg,
+    #f7f5fc 0%, #f2e5f1 4%, #e7bcd7 8%, #d789b7 12%,
+    #c65798 16%, #b63685 20%, #ab2c82 24%, #a02884 28%,
+    #962588 32%, #8d238b 36%, #84218e 40%, #7a1f8f 44%,
+    #701d8e 48%, #651b8a 52%, #5a1985 56%, #4f1880 60%,
+    #451679 64%, #3d1573 68%, #37136d 72%, #321267 76%,
+    #2d1160 80%, #291059 84%, #260e52 88%, #220d4b 92%,
+    #1e0c44 96%, #1a0b3d 100%
+  );
 }
 
 .leaderboard-band h2 {
