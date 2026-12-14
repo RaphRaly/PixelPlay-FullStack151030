@@ -10,14 +10,14 @@
   width: 100%;
   aspect-ratio: 1;
   padding: 6px;
-  background: #1d2033;         /* dark "arcade screen" */
+  background: #3a1470;         /* shows through the 1px gaps = neon grid lines */
   border-radius: var(--radius);
   box-shadow: var(--shadow-hover);
 }
 
 /* one cell of the grid: the JS adds the modifier classes below */
 .cell {
-  background: #262a40;
+  background: var(--night);
   border-radius: 2px;
 }
 
