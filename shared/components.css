@@ -1,0 +1,115 @@
+/* ==========================================================
+   components.css — blocks used on SEVERAL pages
+   (home + games page): game cards and score tables
+   ========================================================== */
+
+/* ---------- Game cards ---------- */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.game-card p {
+  flex: 1;                 /* keeps the buttons aligned at the bottom */
+  margin: 0;
+  color: var(--muted);
+}
+
+.game-icon {
+  font-size: 2rem;
+}
+
+/* "In development" cards: visibly not available */
+.game-card--soon {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.game-card--soon:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Score tables ---------- */
+/* Each table sits in a card styled like the stat panels:
+   white, rounded, colored top border (pink = Snake, cyan = 2048) */
+.score-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.score-card--2048 {
+  border-top-color: var(--accent-2);
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.score-table caption {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 0 0 12px;
+}
+
+.score-table th,
+.score-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+/* light header, same look as the stat labels (small, uppercase, muted) */
+.score-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border);
+}
+
+.score-table tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+.score-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.score-table tbody tr:first-child:not(.empty-row) td:first-child {
+  color: var(--accent-3);      /* gold for rank #1 */
+  font-weight: 700;
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}

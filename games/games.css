@@ -1,0 +1,133 @@
+/* ==========================================================
+   games.css — the games page (after login)
+   ========================================================== */
+
+/* ---------- Profile band: same fade as the home hero ---------- */
+.profile-band {
+  padding: 48px 0 120px;
+  color: #fff;
+  background: var(--fade-top);
+}
+
+.profile-band h1 {
+  margin-bottom: 24px;
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+/* the player's name in the sunset gradient, like "PLAY" on the home page */
+#profile-name {
+  background: var(--sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0 0 -170px;            /* the stat panels overlap the bottom of the band */
+  color: var(--text);
+}
+
+.profile-stats dd {
+  font-size: 1.5rem;
+}
+
+/* ---------- Games section ---------- */
+.games {
+  margin-top: 110px;             /* room for the overlapping stat panels */
+  margin-bottom: 0;
+}
+
+/* personal best on each card (G3) */
+/* ".game-card .card-best" (2 classes) beats ".game-card p" (1 class + 1 tag):
+   only the description stretches, not this line */
+.game-card .card-best {
+  flex: 0;
+  font-size: 0.9rem;
+}
+
+.card-best strong {
+  color: var(--accent);
+}
+
+/* ---------- History + top players, side by side ---------- */
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel-card {
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--purple);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.top-players {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Timeline (my activity) ---------- */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border);   /* the vertical line of the timeline */
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+/* the dot on the line: color = the game (pink Snake, cyan 2048) */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;                 /* back onto the line */
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.timeline-item--2048::before {
+  background: var(--accent-2);
+}
+
+.timeline-game {
+  font-weight: 700;
+}
+
+.timeline-item time {
+  margin-left: auto;           /* pushes the time to the right */
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.timeline-empty {
+  padding: 10px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* "My activity" is inside a WHITE card: it must not take the white title
+   of the band. 2 classes + 1 tag beats ".band-bottom h2" (1 class + 1 tag). */
+.band-bottom .panel-card h2 {
+  color: var(--text);
+  text-shadow: none;
+}

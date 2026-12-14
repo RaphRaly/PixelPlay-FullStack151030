@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2048 — PixelPlay</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/game.css">
+  <link rel="stylesheet" href="2048.css">
+</head>
+<body>
+
+  <!-- Logged-in header: same on every protected page -->
+  <header class="site-header">
+    <a href="../index.html" class="logo">PixelPlay</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../games/games.html">Games</a>
+      <span class="user-chip" id="header-username">player</span>
+      <button type="button" class="btn btn-ghost" id="logout-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="container game-page">
+
+    <div class="game-title">
+      <a href="../games/games.html" class="back-link">← All games</a>
+      <h1>2048</h1>
+    </div>
+
+    <div class="game-layout">
+
+      <!-- The board: the JS sets --size (3, 4 or 5) and creates the cells and tiles -->
+      <section class="board-wrapper" aria-label="Game board">
+        <div id="board-2048" class="board-2048" style="--size: 4"></div>
+
+        <!-- Overlay: start / win / game over -->
+        <div id="overlay-2048" class="board-overlay">
+          <p id="message-2048" class="overlay-message">Choose a grid size and press Start</p>
+          <div class="overlay-actions">
+            <button type="button" id="start-2048" class="btn btn-primary">Start</button>
+            <!-- shown by the JS only after reaching 2048 (T2) -->
+            <button type="button" id="continue-2048" class="btn btn-ghost btn-on-dark" hidden>
+              Keep going (harder)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side panel -->
+      <aside class="game-panel">
+
+        <dl class="panel-stats">
+          <div class="stat">
+            <dt>Score</dt>
+            <dd id="score-2048">0</dd>
+          </div>
+          <div class="stat">
+            <dt>Best</dt>
+            <dd id="best-2048">0</dd>
+          </div>
+        </dl>
+
+        <!-- Grid size = difficulty (T1): bigger grid = easier -->
+        <fieldset class="panel-box level-picker" id="size-2048">
+          <legend>Grid size</legend>
+          <label><input type="radio" name="size" value="5"> 5 × 5 — Easy</label>
+          <label><input type="radio" name="size" value="4" checked> 4 × 4 — Normal</label>
+          <label><input type="radio" name="size" value="3"> 3 × 3 — Hard</label>
+        </fieldset>
+
+        <div class="panel-box panel-actions">
+          <button type="button" id="new-2048" class="btn btn-primary">New game</button>
+          <!-- Undo (T3): cancels the last move -->
+          <button type="button" id="undo-2048" class="btn btn-ghost" disabled>Undo</button>
+        </div>
+
+        <section class="panel-box controls-help">
+          <h2>Controls</h2>
+          <ul>
+            <li><span class="keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span> Slide the tiles</li>
+          </ul>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- decorative fade into the footer (same band as the home page) -->
+  <div class="band-bottom band-bottom--end" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- 2048/2048.js will be added when we write the JavaScript -->
+</body>
+</html>

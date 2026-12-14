@@ -1,0 +1,103 @@
+/* ==========================================================
+   2048.css — the 2048 board and its tiles
+   ========================================================== */
+
+/* --size is set by the JS (3, 4 or 5): the SAME CSS draws every grid size */
+.board-2048 {
+  --gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  grid-template-rows: repeat(var(--size), 1fr);
+  gap: var(--gap);
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--gap);
+  background: var(--night-2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
+/* empty slot (one per square of the grid) */
+.cell-2048 {
+  background: rgba(26, 11, 61, 0.55);
+  border-radius: var(--radius-sm);
+}
+
+/* a tile sits ON a slot: the JS sets grid-row / grid-column
+   (two items can share the same grid area) */
+.tile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: calc(2.6rem * 4 / var(--size));   /* smaller digits on bigger grids */
+  color: var(--text);
+  user-select: none;
+}
+
+/* ---------- Colors: the synthwave ramp, from cold to hot ---------- */
+.tile-2    { background: #ede7f8; }
+.tile-4    { background: #dccff3; }
+.tile-8    { background: #c49bf0; color: #fff; }
+.tile-16   { background: #a066ea; color: #fff; }
+.tile-32   { background: #8a2be2; color: #fff; }
+.tile-64   { background: #d6338f; color: #fff; }
+.tile-128  { background: #ff2a8a; color: #fff; box-shadow: 0 0 12px rgba(255, 42, 138, 0.5); }
+.tile-256  { background: #ff5d6c; color: #fff; box-shadow: 0 0 14px rgba(255, 93, 108, 0.5); }
+.tile-512  { background: #ff8c5a; color: #fff; box-shadow: 0 0 16px rgba(255, 140, 90, 0.55); }
+.tile-1024 { background: #ffb547; color: #fff; box-shadow: 0 0 18px rgba(255, 181, 71, 0.6); font-size: calc(2.1rem * 4 / var(--size)); }
+.tile-2048 { background: var(--sunset); color: #fff; box-shadow: 0 0 24px rgba(255, 209, 102, 0.8); font-size: calc(2.1rem * 4 / var(--size)); }
+/* beyond 2048 (after "Keep going") */
+.tile-big  { background: var(--night); color: var(--accent-2); box-shadow: 0 0 20px var(--accent-2); font-size: calc(1.7rem * 4 / var(--size)); }
+
+/* ---------- Animations (T4) ---------- */
+/* a new tile grows from nothing */
+.tile--new {
+  animation: tile-appear 0.2s ease-out;
+}
+
+/* a merged tile "pops": a bit bigger, then back to normal */
+.tile--merged {
+  animation: tile-pop 0.2s ease-out;
+}
+
+@keyframes tile-appear {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tile-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Panel buttons ---------- */
+.panel-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.panel-actions .btn {
+  flex: 1;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* overlay buttons side by side */
+.overlay-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ghost button readable on the dark overlay */
+.btn-on-dark {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}

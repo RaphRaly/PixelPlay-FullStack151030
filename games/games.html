@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — PixelPlay</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body>
+
+  <!-- Logged-in header: same on every protected page -->
+  <header class="site-header">
+    <a href="../index.html" class="logo">PixelPlay</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="games.html" aria-current="page">Games</a>
+      <span class="user-chip" id="header-username">player</span>
+      <button type="button" class="btn btn-ghost" id="logout-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="page-main">
+
+    <!-- Profile band: who is logged in (filled by the JS) -->
+    <section class="profile-band" aria-labelledby="welcome-title">
+      <div class="container">
+        <h1 id="welcome-title">Welcome back, <span id="profile-name">player</span>!</h1>
+        <dl class="stats-list profile-stats">
+          <div class="stat">
+            <dt>Games played</dt>
+            <dd id="profile-played">0</dd>
+          </div>
+          <div class="stat">
+            <dt>Member since</dt>
+            <dd id="profile-since">—</dd>
+          </div>
+          <div class="stat">
+            <dt>Last login</dt>
+            <dd id="profile-last-login">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Games: same cards as the home page + my personal best (G3) -->
+      <section class="games" aria-labelledby="games-title">
+        <h2 id="games-title">Choose a game</h2>
+        <div class="game-grid">
+          <article class="game-card">
+            <span class="game-icon" aria-hidden="true">🐍</span>
+            <h3>Snake</h3>
+            <p>Eat the apples, grow longer, don't bite your own tail.</p>
+            <p class="card-best">Your best: <strong id="best-snake">—</strong></p>
+            <a href="../snake/snake.html" class="btn btn-primary">Play</a>
+          </article>
+
+          <article class="game-card">
+            <span class="game-icon" aria-hidden="true">🔢</span>
+            <h3>2048</h3>
+            <p>Slide the tiles, merge equal numbers, reach 2048.</p>
+            <p class="card-best">Your best: <strong id="best-2048">—</strong></p>
+            <a href="../2048/2048.html" class="btn btn-primary">Play</a>
+          </article>
+
+          <article class="game-card game-card--soon">
+            <span class="game-icon" aria-hidden="true">🃏</span>
+            <h3>Memory</h3>
+            <p>Find all the matching pairs.</p>
+            <span class="badge">In development</span>
+          </article>
+
+          <article class="game-card game-card--soon">
+            <span class="game-icon" aria-hidden="true">❓</span>
+            <h3>Quiz</h3>
+            <p>Test your retro gaming knowledge.</p>
+            <span class="badge">In development</span>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- bottom color band: my activity + top players -->
+    <div class="band-bottom">
+    <div class="container">
+      <div class="activity-grid">
+
+        <!-- My history: a timeline, newest first (G1) -->
+        <section class="panel-card" aria-labelledby="history-title">
+          <h2 id="history-title">My activity</h2>
+          <!-- The JS adds one <li> per game, e.g.:
+               <li class="timeline-item timeline-item--snake">
+                 <span class="timeline-game">Snake</span>
+                 <strong>120 pts</strong>
+                 <time datetime="2026-12-14T10:30">5 min ago</time>
+               </li> -->
+          <ol id="history-list" class="timeline">
+            <li class="timeline-empty">No games played yet — pick one above!</li>
+          </ol>
+        </section>
+
+        <!-- Other players: top 5 per game (G2) -->
+        <section class="top-players" aria-labelledby="top-title">
+          <h2 id="top-title">Top players</h2>
+
+          <div class="score-card">
+            <table class="score-table">
+              <caption>Snake — top 5</caption>
+              <thead>
+                <tr><th>#</th><th>Player</th><th>Score</th></tr>
+              </thead>
+              <tbody id="top-snake">
+                <tr class="empty-row"><td colspan="3">No scores yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="score-card score-card--2048">
+            <table class="score-table">
+              <caption>2048 — top 5</caption>
+              <thead>
+                <tr><th>#</th><th>Player</th><th>Score</th></tr>
+              </thead>
+              <tbody id="top-2048">
+                <tr class="empty-row"><td colspan="3">No scores yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- games/games.js will be added when we write the JavaScript -->
+</body>
+</html>

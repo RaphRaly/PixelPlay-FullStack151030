@@ -25,6 +25,31 @@
   --night-2: #3a1470;     /* lighter night purple */
   --sunset: linear-gradient(180deg, #ffd166 0%, #ff8c5a 45%, #ff2a8a 100%);
 
+  /* the two big color fades (home hero, leaderboard band, games page).
+     Each one is ONE smooth curve through all the colors (monotone cubic
+     interpolation, 26 generated stops): no visible start, end or band.
+     Generated values: keep the stops together. */
+  --fade-top: linear-gradient(
+      180deg,
+      #1a0b3d 0%, #1d0c42 4%, #200d48 8%, #230e4d 12%,
+      #260e53 16%, #280f58 20%, #2b105d 24%, #2f1163 28%,
+      #331268 32%, #37136d 36%, #3d1573 40%, #451679 44%,
+      #501880 48%, #5c1a87 52%, #681c8c 56%, #741e8f 60%,
+      #80208f 64%, #8b238c 68%, #972687 72%, #a32a84 76%,
+      #b02f82 80%, #c0488f 84%, #d279ad 88%, #e4b2d1 92%,
+      #f2e1ef 96%, #f7f5fc 100%
+  );
+  --fade-bottom: linear-gradient(
+      180deg,
+      #f7f5fc 0%, #f2e5f1 4%, #e7bcd7 8%, #d789b7 12%,
+      #c65798 16%, #b63685 20%, #ab2c82 24%, #a02884 28%,
+      #962588 32%, #8d238b 36%, #84218e 40%, #7a1f8f 44%,
+      #701d8e 48%, #651b8a 52%, #5a1985 56%, #4f1880 60%,
+      #451679 64%, #3d1573 68%, #37136d 72%, #321267 76%,
+      #2d1160 80%, #291059 84%, #260e52 88%, #220d4b 92%,
+      #1e0c44 96%, #1a0b3d 100%
+  );
+
   /* feedback */
   --danger: #e5484d;      /* errors */
 
@@ -230,7 +255,32 @@ h1, h2, h3 {
   border: 1px solid var(--border);
 }
 
-/* ---------- 9. Footer ---------- */
+/* ---------- 9. Bottom color band (shared by every page) ----------
+   main is a column, the band takes all the remaining height (flex: 1),
+   so the color always reaches the footer, on any screen height. */
+.page-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.band-bottom {
+  flex: 1;
+  min-height: 140px;
+  padding: 120px 0 64px;
+  background: var(--fade-bottom);
+}
+
+/* empty band: only a decorative fade before the footer */
+.band-bottom--end {
+  padding: 0;
+}
+
+.band-bottom h2 {
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 42, 138, 0.6);
+}
+
+/* ---------- 10. Footer ---------- */
 .site-footer {
   padding: 20px 24px;
   text-align: center;
