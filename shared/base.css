@@ -4,14 +4,8 @@
    header and footer.
    ========================================================== */
 
-/* ---------- 0. Font: Inter, stored IN the project (works offline) ---------- */
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-latin.woff2") format("woff2");
-  font-weight: 400 800;          /* one variable file = every weight from 400 to 800 */
-  font-style: normal;
-  font-display: swap;            /* show text right away, swap in Inter when loaded */
-}
+/* the font is in its own file (it is big): @import must come first */
+@import url("fonts.css");
 
 /* ---------- 1. Design tokens (CSS variables) ---------- */
 :root {
