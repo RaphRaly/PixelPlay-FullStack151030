@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up — PixelPlay</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/forms.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo">PixelPlay</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Sign up</h1>
+      <p class="auth-subtitle">Create your account and start climbing the leaderboard.</p>
+
+      <!-- novalidate: errors are checked live by the JS and shown under each field (R3) -->
+      <form id="register-form" novalidate>
+
+        <!-- Personal details: required by the project spec ("as on real websites") -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="register-firstname">First name</label>
+            <input
+              type="text"
+              id="register-firstname"
+              name="firstName"
+              autocomplete="given-name"
+              required
+              aria-describedby="register-firstname-error">
+            <p id="register-firstname-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="register-lastname">Last name</label>
+            <input
+              type="text"
+              id="register-lastname"
+              name="lastName"
+              autocomplete="family-name"
+              required
+              aria-describedby="register-lastname-error">
+            <p id="register-lastname-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="register-birthdate">Date of birth</label>
+          <input
+            type="date"
+            id="register-birthdate"
+            name="birthDate"
+            autocomplete="bday"
+            required
+            aria-describedby="register-birthdate-hint register-birthdate-error">
+          <p id="register-birthdate-hint" class="field-hint">You must be at least 13 years old.</p>
+          <p id="register-birthdate-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="register-username">Username</label>
+          <input
+            type="text"
+            id="register-username"
+            name="username"
+            autocomplete="nickname"
+            required
+            aria-describedby="register-username-hint register-username-error">
+          <p id="register-username-hint" class="field-hint">Shown on the leaderboard.</p>
+          <p id="register-username-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="register-email">Email</label>
+          <input
+            type="email"
+            id="register-email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="register-email-error">
+          <p id="register-email-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="register-password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              autocomplete="new-password"
+              required
+              aria-describedby="register-password-hint register-password-error">
+            <button type="button" class="toggle-password" id="register-toggle-password"
+                    aria-label="Show password">👁</button>
+          </div>
+          <!-- Live checklist (R7): the JS adds the class "is-met" to each rule as it becomes true -->
+          <ul id="register-password-hint" class="rules" aria-label="Password rules">
+            <li class="rule" id="rule-length">At least 8 characters</li>
+            <li class="rule" id="rule-upper">An uppercase letter</li>
+            <li class="rule" id="rule-lower">A lowercase letter</li>
+            <li class="rule" id="rule-number">A number</li>
+            <li class="rule" id="rule-symbol">A symbol (! ? @ # ...)</li>
+          </ul>
+          <!-- Strength meter: 0 = empty … 4 = strong (value updated by the JS, R5) -->
+          <div class="strength">
+            <meter id="register-strength" min="0" max="4" low="2" high="3" optimum="4" value="0"
+                   aria-label="Password strength"></meter>
+            <span id="register-strength-label" class="strength-label"></span>
+          </div>
+          <p id="register-password-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="register-confirm">Confirm password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="register-confirm"
+              name="confirm"
+              autocomplete="new-password"
+              required
+              aria-describedby="register-confirm-error">
+            <button type="button" class="toggle-password" id="register-toggle-confirm"
+                    aria-label="Show password">👁</button>
+          </div>
+          <p id="register-confirm-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a href="../login/login.html">Log in</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- register/register.js will be added when we write the JavaScript -->
+</body>
+</html>

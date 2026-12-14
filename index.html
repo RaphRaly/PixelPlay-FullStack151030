@@ -17,12 +17,32 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main>
 
-    <!-- Hero: what the site is, in one sentence -->
+    <!-- Hero: full-width colored banner, what the site is in one sentence -->
     <section class="hero">
       <h1>Pixel<span class="accent">Play</span></h1>
       <p>Classic arcade games in your browser. Play, beat your best score, climb the leaderboard.</p>
+    </section>
+
+    <div class="container">
+
+    <!-- Stats band: 3 key numbers (players and games played are filled by the JS) -->
+    <section class="stats" aria-label="Site statistics">
+      <dl class="stats-list">
+        <div class="stat">
+          <dt>Games</dt>
+          <dd id="stat-games">2</dd>
+        </div>
+        <div class="stat">
+          <dt>Players</dt>
+          <dd id="stat-players">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Games played</dt>
+          <dd id="stat-played">0</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Games: 2 playable, the others "in development" -->
@@ -87,6 +107,7 @@
       </div>
     </section>
 
+    </div>
   </main>
 
   <footer class="site-footer">

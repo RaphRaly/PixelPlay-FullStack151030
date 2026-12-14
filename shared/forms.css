@@ -107,6 +107,63 @@
   background: var(--bg);
 }
 
+/* ---------- Two fields side by side (first name / last name) ---------- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---------- Live password rules checklist ---------- */
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rule::before {
+  content: "○ ";                 /* rule not met yet */
+}
+
+.rule.is-met {
+  color: #1f9d55;
+}
+
+.rule.is-met::before {
+  content: "✓ ";                 /* rule met: the JS adds the class "is-met" */
+}
+
+/* ---------- Hint under a field (rules, purpose) ---------- */
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Password strength meter ---------- */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.strength meter {
+  flex: 1;
+  height: 10px;
+}
+
+.strength-label {
+  min-width: 70px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 /* ---------- Checkbox row ---------- */
 .checkbox-field {
   display: flex;
