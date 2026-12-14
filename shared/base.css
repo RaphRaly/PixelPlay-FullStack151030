@@ -99,9 +99,14 @@ main {
   flex: 1;                    /* pushes the footer to the bottom */
 }
 
-h1, h2, h3 {
+/* Every title has the same style as the PIXELPLAY logo: capitals, heavy, a bit spaced.
+   letter-spacing in em: the spacing grows with the size of the title. */
+h1, h2, h3, caption {
   margin: 0 0 0.5em;
   line-height: 1.2;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* ---------- 3. Layout helper ---------- */
