@@ -4,10 +4,9 @@
 
 /* ---------- Profile band: same fade as the home hero ---------- */
 .profile-band {
-  padding: 80px 0 150px;
+  padding: 80px 0 121px;
   color: var(--text);
   background: var(--fade-top);
-  border-bottom: 1px solid rgba(255, 42, 138, 0.45);
 }
 
 .profile-band h1 {
@@ -25,7 +24,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin: 0 0 -170px;            /* the stat panels overlap the bottom of the band */
+  margin: -57px 0 0;             /* pulls the panels up onto the band, like on the home page */
   color: var(--text);
 }
 
@@ -74,9 +73,10 @@
 .panel-card {
   padding: var(--pad);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--purple);
+  border: 1px solid var(--edge);   /* darker edge: barely visible */
   border-radius: var(--radius);
+  --neon: rgba(160, 80, 255, 0.95);       /* purple neon line on top (rule in components.css) */
+  --neon-soft: rgba(138, 43, 226, 0.5);
   box-shadow: var(--shadow);
 }
 
@@ -90,8 +90,22 @@
 .timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 20px;
-  border-left: 2px solid var(--border);   /* the vertical line of the timeline */
+  padding: 0 0 0 21px;
+  position: relative;
+  --neon: rgba(160, 80, 255, 0.95);
+  --neon-soft: rgba(138, 43, 226, 0.5);
+}
+
+/* the vertical neon line of the timeline */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
 }
 
 .timeline-item {
@@ -134,3 +148,4 @@
   color: var(--muted);
   font-style: italic;
 }
+

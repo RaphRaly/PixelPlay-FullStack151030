@@ -19,6 +19,13 @@
   --muted: #a19bb2;       /* secondary text */
   --border: rgba(255, 255, 255, 0.08);   /* very thin light edge */
   --border-strong: #343044;
+  --edge: rgba(255, 255, 255, 0.035);   /* outline of the cards: darker than --border */
+
+  /* the NEON LINE: the one line style of the site (thin + glow).
+     An element can change its color by redefining --neon and --neon-soft. */
+  --line: 1.2px;                          /* thickness */
+  --neon: rgba(255, 42, 138, 0.9);        /* the line itself (pink) */
+  --neon-soft: rgba(255, 42, 138, 0.45);  /* its wide soft halo */
 
   /* synthwave accents */
   --accent: #ff2a8a;      /* neon magenta */
@@ -126,7 +133,20 @@ h1, h2 {
   align-items: center;
   padding: 14px 32px;
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;                   /* above the hero, so the glow is not hidden by it */
+}
+
+/* the neon line under the header (same line as the bands) */
+.site-header::after {
+  bottom: calc(-1 * var(--line));
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);   /* glows on BOTH sides, like the band line */
 }
 
 /* "PIXEL" white, "PLAY" in the accent color: one colored word, not a rainbow */
@@ -232,7 +252,7 @@ h1, h2 {
   align-items: center;
   padding: var(--pad);
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);   /* darker edge: barely visible */
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -251,6 +271,56 @@ h1, h2 {
   font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+/* ---------- 7b. Panels on the neon line ----------
+   A neon pink line crosses the page 56px below the top of the 3 panels.
+   It never goes THROUGH a panel: at each panel it climbs up ON the
+   panel's own border, follows its top edge (and its rounded corners)
+   and comes back down on the other side: line and border are ONE line.
+   2 pieces, no HTML added:
+   - ::before of the list: ONE line across the whole screen. It is painted
+     BEFORE the panels, so the (opaque) panels hide it: it only shows
+     outside them and in the gaps between them;
+   - ::after of each panel: the top part of its border, redrawn in neon. */
+.on-line {
+  position: relative;
+}
+
+.on-line::before {
+  content: "";
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 100vw;                 /* the whole width of the screen... */
+  transform: translateX(-50%);  /* ...centered on the list */
+  height: var(--line);
+  background: var(--neon);
+  /* the neon glow: a tight bright halo + a wide soft one */
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
+}
+
+/* the top part of each panel's border, redrawn in neon:
+   same position, same corners as the border itself */
+.on-line .stat::after {
+  content: "";
+  position: absolute;
+  top: -1px;                    /* -1px = on the panel's 1px border, not inside it */
+  left: -1px;
+  right: -1px;
+  height: calc(56px + var(--line));   /* from the top of the border down to the BOTTOM of the line: the walls stop exactly on it */
+  border: var(--line) solid var(--neon);
+  border-bottom: none;          /* open at the bottom: the line goes on from there */
+  border-top-left-radius: var(--radius);    /* same corners as the panel */
+  border-top-right-radius: var(--radius);
+  /* drop-shadow (not box-shadow) glows only the drawn lines, not the whole box */
+  filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 8px var(--neon-soft));
+  pointer-events: none;
+}
+
+/* the line is as wide as the screen: cut what goes past it (no horizontal scrollbar) */
+.page-main {
+  overflow-x: clip;
 }
 
 /* ---------- 8. Navigation for logged-in pages ---------- */
@@ -312,7 +382,19 @@ h1, h2 {
   padding: 96px 0 72px;
   margin-top: 72px;
   background: var(--fade-bottom);
-  border-top: 1px solid var(--border);
+  position: relative;
+}
+
+/* the neon line on top of the band */
+.band-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
 }
 
 /* empty band: only a decorative fade before the footer */
@@ -325,7 +407,10 @@ h1, h2 {
   min-height: 48px;
   margin-top: 0;
   background: none;
-  border-top: none;
+}
+
+.band-bottom--end::before {
+  content: none;                /* empty band: no line */
 }
 
 /* ---------- 10. Footer ---------- */
@@ -335,5 +420,18 @@ h1, h2 {
   color: var(--muted);
   font-size: 0.85rem;
   background: #0d0b12;
-  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;                   /* the band above is positioned: without this it hides the glow */
+}
+
+/* the neon line on top of the footer (same line as the bands) */
+.site-footer::before {
+  top: 0;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);   /* glows on BOTH sides, like the band line */
 }

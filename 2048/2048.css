@@ -104,8 +104,22 @@
   gap: 10px;
   margin-top: 8px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  --neon: rgba(0, 212, 255, 0.9);
+  --neon-soft: rgba(0, 212, 255, 0.45);
+}
+
+/* the cyan neon separator on top */
+.overlay-continue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
 }
 
 .overlay-continue p {

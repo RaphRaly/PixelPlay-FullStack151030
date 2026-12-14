@@ -16,7 +16,7 @@
   max-width: 500px;             /* wider: the padding was doubled */
   padding: 64px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);   /* darker edge: barely visible */
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -35,9 +35,23 @@
 .notice {
   margin: 0 0 20px;
   padding: 12px 16px;
-  border-left: 4px solid var(--accent-2);
   border-radius: var(--radius-sm);
   background: rgba(0, 184, 212, 0.08);
+  position: relative;
+  --neon: rgba(0, 212, 255, 0.9);
+  --neon-soft: rgba(0, 212, 255, 0.45);
+}
+
+/* the cyan neon line on the left of the banner */
+.notice::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--line);
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);
 }
 
 /* ---------- One field = label + input + error ---------- */
@@ -65,13 +79,14 @@
 
 .form-field input:focus {
   outline: none;
-  border-color: var(--accent-2);
-  box-shadow: 0 0 0 3px rgba(0, 184, 212, 0.2);
+  border-color: rgba(0, 212, 255, 0.9);
+  box-shadow: 0 0 4px rgba(0, 212, 255, 0.9), 0 0 12px rgba(0, 212, 255, 0.45);   /* neon, like the lines */
 }
 
 /* invalid state: the JS adds the class "is-invalid" on the input */
 .form-field input.is-invalid {
   border-color: var(--danger);
+  box-shadow: 0 0 4px rgba(255, 92, 97, 0.9), 0 0 12px rgba(255, 92, 97, 0.4);
 }
 
 .field-error {

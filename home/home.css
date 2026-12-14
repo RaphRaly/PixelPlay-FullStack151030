@@ -5,11 +5,10 @@
 /* ---------- Hero: synthwave colors, fading into the page ---------- */
 .hero {
   text-align: center;
-  padding: 110px 24px 200px;     /* bottom room: the stats band overlaps it */
+  padding: 110px 24px 177px;    /* bottom room: the panels overlap it by 57px */
   color: var(--text);
   /* dark sky with a pink/purple glow rising from the bottom ("horizon") */
   background: var(--fade-top);
-  border-bottom: 1px solid rgba(255, 42, 138, 0.45);   /* thin accent line, like a horizon */
 }
 
 .hero h1 {
@@ -35,7 +34,7 @@
 
 /* ---------- Stats band (overlaps the bottom of the hero) ---------- */
 .stats {
-  margin: -60px 0 56px;          /* negative top margin: pulls the band up onto the hero */
+  margin: -57px 0 56px;          /* pulls the panels up: the line ends up at 56px from their top */
 }
 
 .stats-list {
@@ -58,3 +57,4 @@
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
 }
+
