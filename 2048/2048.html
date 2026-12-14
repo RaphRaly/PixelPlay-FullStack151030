@@ -38,10 +38,15 @@
           <p id="message-2048" class="overlay-message">Choose a grid size and press Start</p>
           <div class="overlay-actions">
             <button type="button" id="start-2048" class="btn btn-primary">Start</button>
-            <!-- shown by the JS only after reaching 2048 (T2) -->
-            <button type="button" id="continue-2048" class="btn btn-ghost btn-on-dark" hidden>
-              Keep going (harder)
-            </button>
+          </div>
+          <!-- shown by the JS only after reaching 2048 (T2):
+               the player picks HOW the game gets harder -->
+          <div id="continue-2048" class="overlay-continue" hidden>
+            <p>Keep going in hard mode:</p>
+            <div class="overlay-actions">
+              <button type="button" id="continue-double" class="btn btn-ghost btn-on-dark">2 new tiles per move</button>
+              <button type="button" id="continue-fours" class="btn btn-ghost btn-on-dark">New tiles are mostly 4s</button>
+            </div>
           </div>
         </div>
       </section>
