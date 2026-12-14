@@ -136,7 +136,78 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-/* ---------- 7. Footer ---------- */
+/* ---------- 7. Stat panel (number + label), used on home and game pages ---------- */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;   /* the number (dd) shows above its label (dt) */
+  align-items: center;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat:nth-child(2) {
+  border-top-color: var(--accent-2);
+}
+
+.stat:nth-child(3) {
+  border-top-color: var(--accent-3);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-arcade);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ---------- 8. Navigation for logged-in pages ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-nav a:not(.btn) {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:not(.btn):hover {
+  color: var(--accent);
+}
+
+.user-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.user-chip::before {
+  content: "● ";
+  color: #1f9d55;              /* green dot = logged in */
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ---------- 9. Footer ---------- */
 .site-footer {
   padding: 20px 24px;
   text-align: center;

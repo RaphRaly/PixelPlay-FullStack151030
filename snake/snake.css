@@ -1,0 +1,37 @@
+/* ==========================================================
+   snake.css — the Snake board only
+   ========================================================== */
+
+/* 25 x 25 grid, always square (aspect-ratio) */
+.snake-board {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 1px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 6px;
+  background: #1d2033;         /* dark "arcade screen" */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
+/* one cell of the grid: the JS adds the modifier classes below */
+.cell {
+  background: #262a40;
+  border-radius: 2px;
+}
+
+.cell--snake {
+  background: var(--accent-2);
+}
+
+.cell--head {
+  background: #7df0ff;
+  box-shadow: 0 0 6px var(--accent-2);   /* neon glow */
+}
+
+.cell--apple {
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent);
+}

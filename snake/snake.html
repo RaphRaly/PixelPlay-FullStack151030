@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake — PixelPlay</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/game.css">
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+
+  <!-- Logged-in header: same on every protected page -->
+  <header class="site-header">
+    <a href="../index.html" class="logo">PixelPlay</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../games/games.html">Games</a>
+      <span class="user-chip" id="header-username">player</span>
+      <!-- a button, not a link: logging out is an ACTION -->
+      <button type="button" class="btn btn-ghost" id="logout-btn">Log out</button>
+    </nav>
+  </header>
+
+  <main class="container game-page">
+
+    <div class="game-title">
+      <a href="../games/games.html" class="back-link">← All games</a>
+      <h1>Snake</h1>
+    </div>
+
+    <div class="game-layout">
+
+      <!-- The board: 25 x 25 cells, created by the JS -->
+      <section class="board-wrapper" aria-label="Game board">
+        <div id="snake-board" class="snake-board"></div>
+
+        <!-- Overlay on top of the board: start / pause / game over -->
+        <div id="snake-overlay" class="board-overlay">
+          <p id="snake-message" class="overlay-message">Choose a level and press Start</p>
+          <button type="button" id="snake-start" class="btn btn-primary">Start</button>
+        </div>
+      </section>
+
+      <!-- Side panel: score, level, controls -->
+      <aside class="game-panel">
+
+        <dl class="panel-stats">
+          <div class="stat">
+            <dt>Score</dt>
+            <dd id="snake-score">0</dd>
+          </div>
+          <div class="stat">
+            <dt>Best</dt>
+            <dd id="snake-best">0</dd>
+          </div>
+        </dl>
+
+        <!-- Radio buttons: exactly ONE level among several -->
+        <fieldset class="panel-box level-picker" id="snake-levels">
+          <legend>Starting level</legend>
+          <label><input type="radio" name="level" value="easy" checked> Easy</label>
+          <label><input type="radio" name="level" value="normal"> Normal</label>
+          <label><input type="radio" name="level" value="hard"> Hard</label>
+          <p class="panel-note">The snake gets faster with every apple.</p>
+        </fieldset>
+
+        <section class="panel-box controls-help">
+          <h2>Controls</h2>
+          <ul>
+            <li><span class="keys"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span> Move</li>
+            <li><span class="keys"><kbd>Space</kbd></span> Pause / resume</li>
+          </ul>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>PixelPlay · Full-Stack Web Development 151030 · Raphael Charbit &amp; Eliassaf Ouaknin</p>
+  </footer>
+
+  <!-- snake/snake.js will be added when we write the JavaScript -->
+</body>
+</html>
