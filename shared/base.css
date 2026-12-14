@@ -188,18 +188,41 @@ h1, h2 {
   letter-spacing: 0.12em;
 }
 
-/* ---------- 6b. Double border on every card ----------
-   A second, thinner rectangle drawn INSIDE the card:
-   outline + NEGATIVE outline-offset = a line 8px inside the border,
-   without adding any HTML element. */
+/* ---------- 6b. Relief: a raised plate inside every card ----------
+   The card is a FRAME; a second rectangle (::before, 8px inside)
+   is a PLATE in relief:
+   - a dark groove all around it (it looks cut into the frame),
+   - a light line on its top edge, a dark one on its bottom edge
+     (light comes from above: the top catches it, the bottom is in shadow).
+   No HTML added: ::before is a "fake" element created by the CSS. */
 .stat,
 .game-card,
 .score-card,
 .panel-card,
 .auth-card,
 .panel-box {
-  outline: 1px solid rgba(255, 255, 255, 0.07);
-  outline-offset: -8px;
+  position: relative;          /* the plate is placed relative to its card */
+  isolation: isolate;          /* z-index -1 below stays INSIDE the card */
+}
+
+.stat::before,
+.game-card::before,
+.score-card::before,
+.panel-card::before,
+.auth-card::before,
+.panel-box::before {
+  content: "";
+  position: absolute;
+  inset: 8px;                  /* 8px inside the card on all 4 sides */
+  z-index: -1;                 /* behind the text, above the card background */
+  border-radius: 3px;
+  background: linear-gradient(rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.12));
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),              /* groove: dark line around */
+    0 0 0 2px rgba(255, 255, 255, 0.045),       /* groove: its lit outer edge */
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),    /* plate: lit top edge */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);          /* plate: shadowed bottom edge */
+  pointer-events: none;        /* never blocks a click */
 }
 
 /* ---------- 7. Stat panel (number + label), used on home and game pages ---------- */
