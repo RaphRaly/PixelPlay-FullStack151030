@@ -26,6 +26,19 @@ const confirmInputError = document.getElementById("register-confirm-error");
 const toggleConfirmBtn = document.getElementById("register-toggle-confirm");
 const togglePasswordBtn = document.getElementById("register-toggle-password");
 
+// the 5 password rules <li> (they get the class "is-met" when the rule is true)
+const rulLength = document.getElementById("rule-length");
+const rulUpper = document.getElementById("rule-upper");
+const rulLower = document.getElementById("rule-lower");
+const rulNumber = document.getElementById("rule-number");
+const rulSymbol = document.getElementById("rule-symbol");
+
+// the strength meter and its text label
+const strengthMeter = document.getElementById("register-strength");
+const strengthLabel = document.getElementById("register-strength-label");
+
+// STRENGTH_LABELS: the text shown for 0, 1, 2, 3, 4 or 5 rules met
+const STRENGTH_LABELS = ["","Very weak","Weak","Fair","Good","Strong"];
 // showError(input, errorEl, text) : marks the input in red and writes the text under it
 //   1. add the class "is-invalid" to the input
 //   2. write the text in errorEl
@@ -58,6 +71,71 @@ function togglePassword(input, button){
    }
 }
 
+// getPasswordRules(password) : checks the 5 rules on a password
+//   returns an object { length, upper, lower, number, symbol } : true = the rule is met
+function getPasswordRules(password){
+   return {
+      length: password.length >=8,
+      upper: /[A-Z]/.test(password),
+      lower:  /[a-z]/.test(password),
+      number: /[0-9]/.test(password),
+      symbol: /[^A-Za-z0-9]/.test(password)
+   };
+}
+
+// updatePasswordRules() : lights up the rules met by the password typed now
+//   1. rules = getPasswordRules(the text typed in the password input)
+//   2. for each of the 5 <li> : toggle the class "is-met" with its rule
+function updatePasswordRules() {
+   const rules = getPasswordRules(passwordInput.value);
+   rulLength.classList.toggle("is-met", rules.length);
+   rulUpper.classList.toggle("is-met", rules.upper);
+   rulLower.classList.toggle("is-met", rules.lower);
+   rulNumber.classList.toggle("is-met", rules.number);
+   rulSymbol.classList.toggle("is-met", rules.symbol);
+}
+
+// updateStrength() : fills the meter and writes its label, from the number of rules met
+//   1. rules = getPasswordRules(the text typed in the password input)
+//   2. count the rules that are true (loop on Object.values(rules))
+//   3. meter value = count
+//   4. label text = STRENGTH_LABELS[count]
+function updateStrength(){
+   const rules = getPasswordRules(passwordInput.value);
+   let count = 0;
+   for(const rule of Object.values(rules)){
+      if(rule)
+         count++;
+   }
+   strengthMeter.value = count;
+   strengthLabel.textContent = STRENGTH_LABELS[count];
+}
+
+// validateName(input, errorEl) : checks a first name or a last name; returns true if valid
+//   1. value = the text of the input, without spaces at the start and the end (trim)
+//   2. if empty                        -> error "This field is required", return false
+//   3. if less than 2 characters       -> error "At least 2 characters", return false
+//   4. if not only letters / space / - -> error "Letters only", return false
+//   5. clear the error, return true
+function validateName(input, errorEl) {
+   const value = input.value.trim();
+   if(value === ""){
+      showError(input,errorEl,"This field is required");
+      return false;
+   }
+   if(value.length < 2){
+      showError(input,errorEl,"At least 2 characters");
+      return false;
+   }
+   if(!(/^[A-Za-z -]+$/.test(value))){
+      showError(input,errorEl,"Letters only");
+      return false;
+   }
+   clearError(input,errorEl);
+   return true;
+}
+
+
 // the eye buttons show / hide their own password field
 toggleConfirmBtn.addEventListener("click", function () {
    togglePassword(confirmInput,toggleConfirmBtn);
@@ -65,4 +143,20 @@ toggleConfirmBtn.addEventListener("click", function () {
 
 togglePasswordBtn.addEventListener("click", function () {
    togglePassword(passwordInput,togglePasswordBtn);
+});
+
+
+// update the rules at every change in the password
+passwordInput.addEventListener("input",updatePasswordRules);
+
+// update the strength meter at every change in the password
+passwordInput.addEventListener("input",updateStrength);
+
+// check each field when the user leaves it (blur)
+firstNameInput.addEventListener("blur",function () {
+   validateName(firstNameInput,firstNameInputError)
+});
+
+lastNameInput.addEventListener("blur",function () {
+   validateName(lastNameInput,lastNameInputError)
 });
