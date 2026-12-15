@@ -127,8 +127,7 @@
   font-size: 0.9rem;
 }
 
-/* ghost button readable on the dark overlay */
+/* ghost button on the dark overlay: same look as everywhere (section 5 of base.css) */
 .btn-on-dark {
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.5);
 }

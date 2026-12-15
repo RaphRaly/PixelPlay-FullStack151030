@@ -36,14 +36,29 @@
   --night-2: #3a1470;     /* lighter night purple */
   --sunset: linear-gradient(180deg, #ffd166 0%, #ff8c5a 45%, #ff2a8a 100%);
 
+  /* "retro poster" style: the colors of an 80s sunset poster.
+     --vice  = the fill: cobalt blue at the top -> magenta -> peach at the bottom
+     --lip   = the thin edge right around the fill: gold on top -> violet at the bottom
+     --frame = the dark plum frame around it (lighter on top = lit from above)
+     Same colors as the 3D title image (assets-src/pixelplay-title.py). */
+  --vice: linear-gradient(180deg, #3b5bff 0%, #7a44ff 22%, #d23cf0 45%,
+                          #ff47b0 62%, #ff7d88 80%, #ffc66e 100%);
+  --lip: linear-gradient(180deg, #ffd77e 0%, #f0a27a 45%, #b25ad8 75%, #6a2fc0 100%);
+  --frame: #34184f;
+  --frame-light: #5a2f7e;
+  --frame-dark: #12061f;
+  /* the film grain of the poster: an SVG noise (feTurbulence) drawn by the browser */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
   /* the two color areas: a glow ("spotlight") instead of a full colored band */
   --fade-top:
       radial-gradient(ellipse 75% 85% at 50% 115%,
-        rgba(255, 42, 138, 0.50) 0%, rgba(138, 43, 226, 0.28) 40%, transparent 72%),
+        rgba(255, 170, 110, 0.42) 0%, rgba(255, 60, 170, 0.40) 22%,
+        rgba(122, 68, 255, 0.28) 46%, rgba(59, 91, 255, 0.10) 62%, transparent 74%),
       linear-gradient(180deg, #121019 0%, #1a1030 100%);
   --fade-bottom:
       radial-gradient(ellipse 60% 70% at 50% 0%,
-        rgba(138, 43, 226, 0.22) 0%, transparent 70%),
+        rgba(122, 68, 255, 0.22) 0%, rgba(59, 91, 255, 0.06) 45%, transparent 70%),
       #121019;
 
   /* feedback */
@@ -103,6 +118,18 @@ main {
   flex: 1;                    /* pushes the footer to the bottom */
 }
 
+/* the film grain, over the whole page: very light, and never in the way of a click */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--grain);
+  opacity: 0.07;
+  mix-blend-mode: overlay;      /* lightens the light parts, darkens the dark ones */
+  pointer-events: none;
+}
+
 /* Every title has the same style as the PIXELPLAY logo: capitals, heavy, a bit spaced.
    letter-spacing in em: the spacing grows with the size of the title. */
 h1, h2, h3, caption {
@@ -159,8 +186,14 @@ h1, h2 {
   color: var(--text);
 }
 
-.logo span {
-  color: var(--accent);
+/* "PLAY" filled with the poster gradient: the gradient is the background,
+   cut to the shape of the letters (background-clip: text) */
+.logo span,
+.accent {
+  background: var(--vice);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ---------- 5. Buttons: "pill" shape ---------- */
@@ -173,6 +206,7 @@ h1, h2 {
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;          /* a button label stays on one line ("New game") */
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -182,19 +216,59 @@ h1, h2 {
   outline-offset: 2px;
 }
 
-.btn-primary {
-  background: var(--accent);
+/* every button = a piece of the title: a fill, the thin gold -> violet edge,
+   the dark plum frame lit from above, a dark depth below.
+   The edge is a gradient: a gradient cannot be a border color, so the border
+   is transparent and a 3rd background, painted under it (border-box), shows through.
+   The 2 others stop at the padding (padding-box): the grain on top of the fill. */
+.btn-primary,
+.btn-ghost {
+  position: relative;
+  border: 2px solid transparent;
   color: #fff;
+  text-shadow: 0 1px 2px rgba(22, 5, 32, 0.6);   /* white text stays readable on the light bottom */
+  background:
+    var(--grain) padding-box,                    /* 1. the grain */
+    var(--btn-fill) padding-box,                 /* 2. the fill */
+    var(--lip) border-box;                       /* 3. the edge, seen through the border */
+  background-blend-mode: overlay, normal, normal; /* the grain only lightens/darkens the fill */
+  box-shadow:
+    0 -1px 0 1px var(--frame-light),             /* frame, lighter on top */
+    0 1px 0 3px var(--frame),                    /* frame */
+    0 3px 0 4px var(--frame-dark);               /* depth below, like the letters */
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-.btn-primary:hover {
-  background: #ff4f9f;          /* a bit lighter on hover */
+.btn-primary { --btn-fill: var(--vice); }        /* main button: the title's gradient */
+.btn-ghost   { --btn-fill: linear-gradient(180deg, #2a1240, #160a24); }  /* other buttons: dark plum */
+
+.btn-primary:hover,
+.btn-ghost:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 -1px 0 1px var(--frame-light),
+    0 1px 0 3px var(--frame),
+    0 3px 0 4px var(--frame-dark),
+    0 0 18px rgba(190, 70, 255, 0.45);           /* + a purple glow */
+}
+
+/* the glint: a small 4-point star of light on the top edge of the button */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 14%;
+  width: 14px;
+  height: 14px;
+  background:
+    radial-gradient(circle, #fff 0 1px, rgba(255, 255, 255, 0.6) 2px, transparent 5px),
+    linear-gradient(90deg, transparent, #fff, transparent) center / 100% 1px no-repeat,
+    linear-gradient(0deg, transparent, #fff, transparent) center / 1px 100% no-repeat;
+  pointer-events: none;
 }
 
 /* ---------- 6. Small reusable pieces ---------- */
-.accent {
-  color: var(--accent);
-}
+/* .accent: same rule as .logo span (section 4) */
 
 .badge {
   display: inline-block;
@@ -271,6 +345,11 @@ h1, h2 {
   font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  /* the number is filled with the poster gradient */
+  background: var(--vice);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ---------- 7b. Panels on the neon line ----------
@@ -357,16 +436,7 @@ h1, h2 {
   color: #3ddc84;              /* green dot = logged in */
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--text);
-}
+/* .btn-ghost: drawn with .btn-primary in section 5, dark plum fill */
 
 /* ---------- 9. Bottom color band (shared by every page) ----------
    main is a column, the band takes all the remaining height (flex: 1),

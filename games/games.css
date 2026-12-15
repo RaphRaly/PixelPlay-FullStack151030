@@ -15,9 +15,12 @@
   font-weight: 800;
 }
 
-/* the player's name in the accent color, like "PLAY" on the home page */
+/* the player's name in the poster gradient, like "PLAY" on the home page */
 #profile-name {
-  color: var(--accent);
+  background: var(--vice);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .profile-stats {
