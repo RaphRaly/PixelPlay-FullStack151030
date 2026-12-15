@@ -1,0 +1,209 @@
+/* ==========================================================
+   snake.js — the Snake game
+   ========================================================== */
+
+const SIZE = 25;                                      // the board is 25 x 25
+const board = document.getElementById("snake-board");
+const cells = [];                                     // all 625 cells, in order
+let snake = [];                                      // the snake: an array of positions, snake[0] is the HEAD
+let apple = null;                                    // the apple
+// the 4 possible directions
+const right = {row: 0,col: 1};
+const left = {row: 0,col: -1};
+const up = {row: -1,col: 0};
+const down = {row: 1,col: 0};  
+// direction: how the head moves at each step { row, col } (starts to the right)
+let direction = right;                
+let score = 0;                                     // score: number of apples eaten in this game
+const showScore = document.getElementById("snake-score");  // the <dd> that shows the score (id "snake-score" in the HTML)
+
+// the overlay, its message and the Start button (from the HTML)
+const overlay = document.getElementById("snake-overlay");
+const startBtn = document.getElementById("snake-start");
+const message = document.getElementById("snake-message");
+// speed: milliseconds between two steps (smaller = faster)
+let speed = 150;
+// timer: the id returned by setInterval, or null when the game is not running
+let timer = null;
+// playing: true from Start until Game Over (also while paused), false otherwise
+let isPlaying = false;
+
+// createBoard() : creates the 25 x 25 cells inside the board
+function createBoard() {
+  for (let i = 0; i < SIZE * SIZE; i++) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    board.appendChild(cell);
+    cells.push(cell);
+  }
+}
+
+// resetSnake() : puts a 3-cell snake in the middle, looking right
+function resetSnake() {
+  const middle = Math.floor(SIZE / 2);              // 12
+  snake = [
+    { row: middle, col: middle },                   // head
+    { row: middle, col: middle - 1 },
+    { row: middle, col: middle - 2 }                // tail
+  ];
+}
+// isOnSnake(row,col) : check if the cell is a snake
+function isOnSnake(row,col) {
+    for(const part of snake) {
+        if(part.row === row && part.col === col)
+            return true;
+    }
+    return false;
+}
+// placeApple() : put the apple in somewhere in the board
+function placeApple() {
+    let locR = Math.floor(Math.random() * SIZE);
+    let locC = Math.floor(Math.random() * SIZE);
+    while(isOnSnake(locR,locC)) {
+        locR = Math.floor(Math.random() * SIZE);
+        locC = Math.floor(Math.random() * SIZE);
+    }
+    apple = {row:locR,col:locC};
+}
+// step() : moves the snake one cell; returns false if the game is over, true otherwise
+//   1. compute the new head: current head + direction (an object { row, col })
+//   2. if the new head is outside the board -> return false
+//   3. if the new head is on the snake -> return false
+//   4. add the new head at the START of the snake
+//   5. if the new head is on the apple:
+//        add 1 to score, show it in the score element, place a new apple
+//      else:
+//        remove the tail (last part)
+//   6. return true
+function step() {
+  const newHead = {row: snake[0].row + direction.row, col: snake[0].col + direction.col};
+  if(newHead.row < 0 || newHead.row >= SIZE || newHead.col < 0 || newHead.col >= SIZE)
+    return false;
+  if(isOnSnake(newHead.row,newHead.col))
+    return false;
+  snake.unshift(newHead);
+  if(newHead.row === apple.row && newHead.col === apple.col){
+    score++;
+    showScore.textContent = score;
+    placeApple();
+  }
+  else
+    snake.pop();
+  return true;
+}
+
+// draw() : paints the board from the data (snake array)
+function draw() {
+  // 1. clean every cell
+  for (const cell of cells) {
+    cell.className = "cell";
+  }
+
+  // 2. paint the apple
+  cells[apple.row * SIZE + apple.col].classList.add("cell--apple");
+
+  // 3. paint the snake
+  for (const part of snake) {
+    cells[part.row * SIZE + part.col].classList.add("cell--snake");
+  }
+
+  // 4. the head gets its own class (brighter + glow)
+  const head = snake[0];
+  cells[head.row * SIZE + head.col].classList.add("cell--head");
+}
+
+// handleKey(event) : changes the direction with the arrow keys
+//   (never to the opposite direction: the snake can't turn back into itself)
+//   1. if the key is "ArrowUp" and the snake is not going down -> direction = up
+//   2. same idea for "ArrowDown", "ArrowLeft", "ArrowRight"
+//   3. if the key was one of the 4 arrows -> event.preventDefault() (no page scroll)
+function handleKey(event){
+  if(event.key === "ArrowUp" || event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === " ")
+    event.preventDefault();
+  if(event.key === "ArrowUp" && direction !== down)
+    direction = up;
+  if(event.key === "ArrowDown" && direction !== up)
+    direction = down;
+  if(event.key === "ArrowLeft" && direction !== right)
+    direction = left;
+  if(event.key === "ArrowRight" && direction !== left)
+    direction = right;
+  // Space -> pause / resume (and no page scroll)
+  if(event.key === " ")
+    togglePause();
+}
+
+// tick() : one "beat" of the game, called by the timer
+//   1. move the snake (step)
+//   2. if the move failed -> gameOver()
+//      else -> draw()
+function tick(){
+  if(!step())
+    gameOver();
+  else
+    draw();
+}
+
+// startGame() : starts a new game (Start / Play again button)
+//   1. reset the snake, the direction, the score (variable AND screen), a new apple
+//   2. draw
+//   3. hide the overlay
+//   4. start the timer: setInterval(tick, speed), keep its id in timer
+function startGame(){
+  resetSnake();
+  placeApple();
+  draw();
+  isPlaying = true;
+  score = 0;
+  direction = right;
+  showScore.textContent = score;
+  overlay.hidden = true;
+  timer = setInterval(tick, speed);
+}
+
+// gameOver() : stops the game and shows the overlay with the final score
+//   1. stop the timer (clearInterval) and put timer back to null
+//   2. message: "Game over — score: X"
+//   3. button text: "Play again"
+//   4. show the overlay
+function gameOver(){
+  clearInterval(timer);
+  timer = null;
+  isPlaying = false;
+  message.textContent = ("Game over — score : " + score);
+  startBtn.textContent = ("Play again");
+  overlay.hidden = false;
+  startBtn.hidden = false;
+}
+
+// togglePause() : pauses the game, or resumes it if it is already paused
+//   1. if no game is playing -> do nothing (return)
+//   2. if the timer is running (not null) -> PAUSE:
+//        stop the timer, timer = null,
+//        message "Paused — press Space", hide the button, show the overlay
+//   3. else -> RESUME:
+//        hide the overlay, start the timer again (keep its id!)
+function togglePause(){
+  if(!isPlaying) return;
+  if(timer !== null){
+    clearInterval(timer);
+    timer = null;
+    message.textContent = ("Paused — press Space");
+    overlay.hidden = false;
+    startBtn.hidden = true;
+  }
+  else {
+    overlay.hidden = true;
+    timer = setInterval(tick, speed);
+  }
+
+}
+// the Start button starts a new game
+startBtn.addEventListener("click",startGame);
+// listen to the keyboard
+document.addEventListener("keydown",handleKey);
+
+createBoard();
+resetSnake();
+placeApple();
+draw();
