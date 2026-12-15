@@ -162,6 +162,130 @@ function validateBirthDate(){
    return true;
 }
 
+// validateUsername() : checks the username (3-15 letters / digits / _ , not taken by another user); returns true if valid
+//   1. value = the input's text, trimmed
+//   2. if empty                                 -> "This field is required"
+//   3. if less than 3 or more than 15 characters -> "Between 3 and 15 characters"
+//   4. if not only letters / digits / _          -> "Letters, digits and _ only"
+//   5. for each user of getAllUsers():
+//        if his username (lower case) === value (lower case) -> "This username is already taken"
+//   6. clear the error, return true
+function validateUsername() {
+   const value = usernameInput.value.trim();
+   if(value === ""){
+      showError(usernameInput,usernameInputError,"This field is required");
+      return false;
+   }
+   if(value.length < 3 || value.length > 15 ){
+      showError(usernameInput,usernameInputError,"Between 3 and 15 characters");
+      return false;
+   }
+   if((!(/^[A-Za-z0-9_]+$/.test(value)))){
+      showError(usernameInput,usernameInputError,"Letters, digits and _ only");
+      return false;
+   }
+   for(const user of getAllUsers()){
+      if(user.username.toLowerCase() === value.toLowerCase()){
+         showError(usernameInput,usernameInputError,"This username is already taken");
+         return false;
+      }
+   }
+   clearError(usernameInput,usernameInputError);
+   return true;
+}
+
+// validateEmail() : checks the email (valid format, not already registered); returns true if valid
+//   1. value = the input's text, trimmed AND in lower case
+//   2. if empty                    -> "This field is required"
+//   3. if it doesn't match the email regex -> "Please enter a valid email"
+//   4. if getUser(value) is not null -> "An account already exists with this email"
+//   5. clear the error, return true
+function validateEmail() {
+   const value = emailInput.value.trim().toLowerCase();
+   if(value === ""){
+      showError(emailInput,emailInputError,"This field is required");
+      return false;
+   }
+   if((!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))){
+      showError(emailInput,emailInputError,"Please enter a valid email");
+      return false;
+   }
+   if(getUser(value) !== null){
+      showError(emailInput,emailInputError,"An account already exists with this email");
+      return false;
+      }
+   clearError(emailInput,emailInputError);
+   return true;
+}
+
+// validatePassword() : checks that the password follows the 5 rules; returns true if valid
+//   1. value = the input's text (NO trim: a space is a real character in a password)
+//   2. if empty                  -> "This field is required"
+//   3. rules = getPasswordRules(value)
+//   4. if one of the rules is false -> "The password doesn't follow all the rules"
+//   5. clear the error, return true
+function validatePassword() {
+   if(passwordInput.value === ""){
+      showError(passwordInput,passwordInputError,"This field is required");
+      return false;
+   }
+   const rules = getPasswordRules(passwordInput.value);
+   for(const rule of Object.values(rules)){
+      if(!rule){
+         showError(passwordInput,passwordInputError,"The password doesn't follow all the rules");
+         return false;
+      }
+   }
+   clearError(passwordInput,passwordInputError);
+   return true;
+}
+
+// validateConfirm() : checks that the confirmation is the same as the password; returns true if valid
+//   1. if empty                           -> "Please confirm your password"
+//   2. if different from the password     -> "The passwords don't match"
+//   3. clear the error, return true
+function validateConfirm() {
+   if(confirmInput.value === ""){
+      showError(confirmInput,confirmInputError,"Please confirm your password");
+      return false;
+   }
+   if(confirmInput.value !== passwordInput.value){
+     showError(confirmInput,confirmInputError,"The passwords don't match");
+     return false;
+   }
+   clearError(confirmInput,confirmInputError);
+   return true;
+}
+
+// handleSubmit(event) : when the form is sent: checks everything, creates the account, goes to login
+//   1. stop the page from reloading (preventDefault)
+//   2. run the 7 checks, each one into its own const (so ALL the errors show, not only the first)
+//      e.g. const firstNameOk = validateName(firstNameInput, firstNameInputError);
+//   3. if one of the 7 is false -> stop here (return)
+//   4. build the user object (same shape as in storage.js):
+//        email       -> trimmed + lower case (exactly like in validateEmail!)
+//        username    -> trimmed
+//        password    -> the value as is (no trim)
+//        firstName, lastName -> trimmed
+//        birthDate   -> the value of the date input (the text "YYYY-MM-DD")
+//        createdAt   -> Date.now()
+//        lastLogin   -> null      (he never logged in yet)
+//        failedAttempts -> 0
+//        lockedUntil -> 0
+//        scores      -> []        (empty array: no games yet)
+//   5. saveUser(the object)
+//   6. go to the login page: window.location.href = "../login/login.html"
+function handleSubmit(event) {
+   event.preventDefault();
+   const firstNameOk = validateName(firstNameInput, firstNameInputError);
+   const lastNameOk = validateName(lastNameInput, lastNameInputError);
+   const emailOk = validateEmail(emailInput, emailInputError);
+   const passwordOk = validatepassword(passwordInput, passwordInputError);
+   const birthDateOk = validateBirthDate(birthDateInput, birthDateInputError);
+   const usernameOk = validateusername(usernameInput, usernameInputError);
+   const confirmOk = validateConfirm(confirmInput, confirmInputError);
+   
+}
 // the eye buttons show / hide their own password field
 toggleConfirmBtn.addEventListener("click", function () {
    togglePassword(confirmInput,toggleConfirmBtn);
@@ -178,6 +302,12 @@ passwordInput.addEventListener("input",updatePasswordRules);
 // update the strength meter at every change in the password
 passwordInput.addEventListener("input",updateStrength);
 
+passwordInput.addEventListener("input",function() {
+   if(confirmInput.value !== ""){
+      validateConfirm();
+   }
+});
+
 // check each field when the user leaves it (blur)
 firstNameInput.addEventListener("blur",function () {
    validateName(firstNameInput,firstNameInputError)
@@ -188,3 +318,12 @@ lastNameInput.addEventListener("blur",function () {
 });
 
 birthDateInput.addEventListener("blur",validateBirthDate);
+
+usernameInput.addEventListener("blur",validateUsername);
+
+emailInput.addEventListener("blur",validateEmail);
+
+passwordInput.addEventListener("blur",validatePassword);
+
+confirmInput.addEventListener("blur",validateConfirm);
+
