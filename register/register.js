@@ -135,6 +135,32 @@ function validateName(input, errorEl) {
    return true;
 }
 
+// validateBirthDate() : checks the date of birth (not empty, not in the future, at least 13); returns true if valid
+//   1. if the input is empty                 -> error "This field is required", return false
+//   2. birth = a Date made from the input's value ; today = a Date of now
+//   3. if birth is after today               -> error "The date can't be in the future", return false
+//   4. limit = today's date 13 years ago (copy of now, with year - 13)
+//   5. if birth is after limit               -> error "You must be at least 13 years old", return false
+//   6. clear the error, return true
+function validateBirthDate(){
+   if(birthDateInput.value === "") {
+      showError(birthDateInput,birthDateInputError,"This field is required");
+      return false;
+   }
+   const limit = new Date();
+   const birth = new Date(birthDateInput.value);
+   if(birth>limit){
+      showError(birthDateInput,birthDateInputError,"The date can't be in the future");
+      return false;
+   }
+   limit.setFullYear(limit.getFullYear() - 13);
+   if(birth > limit) {
+      showError(birthDateInput,birthDateInputError,"You must be at least 13 years old");
+      return false;
+   }
+   clearError(birthDateInput,birthDateInputError);
+   return true;
+}
 
 // the eye buttons show / hide their own password field
 toggleConfirmBtn.addEventListener("click", function () {
@@ -160,3 +186,5 @@ firstNameInput.addEventListener("blur",function () {
 lastNameInput.addEventListener("blur",function () {
    validateName(lastNameInput,lastNameInputError)
 });
+
+birthDateInput.addEventListener("blur",validateBirthDate);
