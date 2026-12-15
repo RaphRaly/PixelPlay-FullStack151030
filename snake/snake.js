@@ -13,7 +13,9 @@ const left = {row: 0,col: -1};
 const up = {row: -1,col: 0};
 const down = {row: 1,col: 0};  
 // direction: how the head moves at each step { row, col } (starts to the right)
-let direction = right;                
+let direction = right;     
+// nextDirection: the direction asked by the player (keyboard); used at the next step
+let nextDirection = direction;        
 let score = 0;                                     // score: number of apples eaten in this game
 const showScore = document.getElementById("snake-score");  // the <dd> that shows the score (id "snake-score" in the HTML)
 
@@ -27,6 +29,17 @@ let speed = 150;
 let timer = null;
 // playing: true from Start until Game Over (also while paused), false otherwise
 let isPlaying = false;
+
+// LEVEL_SPEEDS: the starting speed (ms between two steps) of each level
+const EASY = 200;
+const NORMAL = 140;
+const HARD = 90;
+// SPEED_STEP: how many ms faster after each apple
+const SPEED_STEP = 3;
+// MIN_SPEED: the snake never goes faster than this
+const MIN_SPEED = 50;
+// the fieldset with the level radio buttons (locked during a game)
+const levelPicker = document.getElementById("snake-levels");
 
 // createBoard() : creates the 25 x 25 cells inside the board
 function createBoard() {
@@ -65,6 +78,22 @@ function placeApple() {
     }
     apple = {row:locR,col:locC};
 }
+
+// getLevel() : returns the value of the checked radio button ("easy", "normal" or "hard")
+function getLevel(){
+  return document.querySelector('input[name="level"]:checked').value;
+}
+
+// speedUp() : makes the snake faster (never below MIN_SPEED) and restarts the timer with the new speed
+//   1. speed = the bigger of MIN_SPEED and (speed - SPEED_STEP)
+//   2. stop the timer
+//   3. start a new timer with the new speed (keep its id!)
+function speedUp(){
+  speed = Math.max(MIN_SPEED ,speed - SPEED_STEP);
+  clearInterval(timer);
+  timer = setInterval(tick, speed);
+}
+
 // step() : moves the snake one cell; returns false if the game is over, true otherwise
 //   1. compute the new head: current head + direction (an object { row, col })
 //   2. if the new head is outside the board -> return false
@@ -76,6 +105,7 @@ function placeApple() {
 //        remove the tail (last part)
 //   6. return true
 function step() {
+  direction = nextDirection;
   const newHead = {row: snake[0].row + direction.row, col: snake[0].col + direction.col};
   if(newHead.row < 0 || newHead.row >= SIZE || newHead.col < 0 || newHead.col >= SIZE)
     return false;
@@ -86,6 +116,7 @@ function step() {
     score++;
     showScore.textContent = score;
     placeApple();
+    speedUp();
   }
   else
     snake.pop();
@@ -114,20 +145,20 @@ function draw() {
 
 // handleKey(event) : changes the direction with the arrow keys
 //   (never to the opposite direction: the snake can't turn back into itself)
-//   1. if the key is "ArrowUp" and the snake is not going down -> direction = up
+//   1. if the key is "ArrowUp" and the snake is not going down -> nextDirection = up
 //   2. same idea for "ArrowDown", "ArrowLeft", "ArrowRight"
 //   3. if the key was one of the 4 arrows -> event.preventDefault() (no page scroll)
 function handleKey(event){
   if(event.key === "ArrowUp" || event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === " ")
     event.preventDefault();
   if(event.key === "ArrowUp" && direction !== down)
-    direction = up;
+    nextDirection = up;
   if(event.key === "ArrowDown" && direction !== up)
-    direction = down;
+    nextDirection = down;
   if(event.key === "ArrowLeft" && direction !== right)
-    direction = left;
+    nextDirection = left;
   if(event.key === "ArrowRight" && direction !== left)
-    direction = right;
+    nextDirection = right;
   // Space -> pause / resume (and no page scroll)
   if(event.key === " ")
     togglePause();
@@ -156,9 +187,18 @@ function startGame(){
   isPlaying = true;
   score = 0;
   direction = right;
+  nextDirection = direction;
   showScore.textContent = score;
   overlay.hidden = true;
+  const lev = getLevel();
+  if(lev === "easy")
+    speed = EASY;
+  if(lev === "normal")
+    speed = NORMAL;
+  if(lev === "hard")
+    speed = HARD;
   timer = setInterval(tick, speed);
+  levelPicker.disabled = true;
 }
 
 // gameOver() : stops the game and shows the overlay with the final score
@@ -174,6 +214,7 @@ function gameOver(){
   startBtn.textContent = ("Play again");
   overlay.hidden = false;
   startBtn.hidden = false;
+  levelPicker.disabled = false;
 }
 
 // togglePause() : pauses the game, or resumes it if it is already paused
