@@ -279,12 +279,28 @@ function handleSubmit(event) {
    event.preventDefault();
    const firstNameOk = validateName(firstNameInput, firstNameInputError);
    const lastNameOk = validateName(lastNameInput, lastNameInputError);
-   const emailOk = validateEmail(emailInput, emailInputError);
-   const passwordOk = validatepassword(passwordInput, passwordInputError);
-   const birthDateOk = validateBirthDate(birthDateInput, birthDateInputError);
-   const usernameOk = validateusername(usernameInput, usernameInputError);
-   const confirmOk = validateConfirm(confirmInput, confirmInputError);
-   
+   const emailOk = validateEmail();
+   const passwordOk = validatePassword();
+   const birthDateOk = validateBirthDate();
+   const usernameOk = validateUsername();
+   const confirmOk = validateConfirm();
+   if(!firstNameOk || !lastNameOk || !emailOk || !passwordOk || !birthDateOk || !usernameOk || !confirmOk){
+      return;
+   }
+   const user = {email: emailInput.value.trim().toLowerCase() ,
+      username : usernameInput.value.trim() ,
+      password : passwordInput.value ,
+      firstName : firstNameInput.value.trim() ,
+      lastName : lastNameInput.value.trim() ,
+      birthDate : birthDateInput.value ,
+      createdAt : Date.now() ,
+      lastLogin :null ,
+      failedAttempts : 0 ,
+      lockedUntil : 0 ,
+      scores : []
+   };
+   saveUser(user);
+   window.location.href = "../login/login.html";
 }
 // the eye buttons show / hide their own password field
 toggleConfirmBtn.addEventListener("click", function () {
@@ -327,3 +343,5 @@ passwordInput.addEventListener("blur",validatePassword);
 
 confirmInput.addEventListener("blur",validateConfirm);
 
+// send the form
+form.addEventListener("submit",handleSubmit);
