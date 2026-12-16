@@ -152,3 +152,17 @@
   font-style: italic;
 }
 
+
+/* narrow screens: the 3 stat panels one under the other (the dates no longer fit below 660px) */
+@media (max-width: 660px) {
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "My activity" above "Top players" once the 2 columns no longer fit (below 580px) */
+@media (max-width: 580px) {
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}

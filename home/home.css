@@ -95,3 +95,10 @@
   gap: 20px;
 }
 
+
+/* narrow screens: the 3 stat panels one under the other */
+@media (max-width: 660px) {
+  .stats-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -505,3 +505,13 @@ h1, h2 {
   background: var(--neon);
   box-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon-soft);   /* glows on BOTH sides, like the band line */
 }
+
+/* ---------- 11. Narrow screens ----------
+   Below 660px (where the dates no longer fit) the 3 stat panels are stacked (rules in home.css and games.css).
+   Only the first one still sits on the neon line: the others lose their neon frame
+   and look like plain cards. */
+@media (max-width: 660px) {
+  .on-line .stat:not(:first-child)::after {
+    content: none;
+  }
+}

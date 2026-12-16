@@ -18,10 +18,10 @@
 
 /* ---------- Constantes ---------- */
 
-const USER_PREFIX = "user:"
-const SESSION_KEY = "session"
-const SESSION_SHORT = 2 * 60 * 60 * 1000
-const SESSION_LONG = 7 * 24 * 60 * 60 * 1000
+const USER_PREFIX = "user:";
+const SESSION_KEY = "session";
+const SESSION_SHORT = 2 * 60 * 60 * 1000;
+const SESSION_LONG = 7 * 24 * 60 * 60 * 1000;
 
 
 /* ---------- Comptes ---------- */
@@ -72,7 +72,19 @@ function getAllUsers() {
 //   1. durée = SESSION_LONG si remember est vrai, sinon SESSION_SHORT
 //   2. créer l'objet { email, expiresAt: maintenant + durée }
 //   3. l'écrire dans la case SESSION_KEY (JSON.stringify)
+function startSession(email, remember) {
 
+  const duree = remember ? SESSION_LONG : SESSION_SHORT;
+
+  const session = {
+
+    email: email,
+    expiresAt: Date.now() + duree
+  };
+
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+}
 
 
 // getSession() : renvoie la session si elle est encore valide, sinon null
@@ -82,16 +94,49 @@ function getAllUsers() {
 //        supprimer la case (endSession) et renvoyer null
 //   4. sinon -> renvoyer la session
 
+function getSession() {
+
+  const data = localStorage.getItem(SESSION_KEY);
+
+  if (data === null) {
+    return null;
+  }
+
+  const session = JSON.parse(data);
+
+  if (Date.now() > session.expiresAt) {
+
+    endSession();
+    return null;
+
+  }
+
+  return session;
+}
 
 
 // endSession() : ferme la session (bouton "Log out" ou expiration)
 //   1. supprimer la case SESSION_KEY
+function endSession() {
 
+  localStorage.removeItem(SESSION_KEY);
+}
 
 
 // getCurrentUser() : renvoie le compte du joueur connecté, ou null
 //   1. session = getSession() ; si null -> renvoyer null
 //   2. renvoyer getUser(session.email)
+
+function getCurrentUser(){
+
+  const session = getSession();
+
+  if (session === null){
+    return null;
+  }
+
+  return getUser(session.email);
+}
 
 
 
@@ -103,3 +148,94 @@ function getAllUsers() {
 //   3. lancer un chrono qui revérifie getSession() toutes les minutes (J7 B) :
 //        si elle a expiré -> aller à la page login
 //   4. renvoyer user (la page s'en sert pour afficher le pseudo, les scores…)
+
+
+function requireLogin(){
+  const user = getCurrentUser();
+
+  if (user === null){
+    window.location.href = "../login/login.html";
+    return null;
+
+  }
+
+  setInterval(function () {
+    if (getSession() === null) {
+      window.location.href = "../login/login.html";
+    }
+  }, 60 * 1000);
+  
+  return user;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- Outils partagés (l'accueil et la page Games) ---------- */
+
+// formatDate(ms) : une date en millisecondes -> un texte lisible, ex. "14/12/2026"
+//   1. si ms est vide (undefined ou 0) -> renvoyer "—"
+//   2. sinon -> new Date(ms).toLocaleDateString("en-GB")
+
+function formatDate(ms) {
+
+  if (ms === undefined || ms === 0) {
+    return "—";
+  }
+
+  return new Date(ms).toLocaleDateString("en-GB");
+}
+
+
+
+// topScores(game, n) : les n meilleurs scores d'UN jeu, tous joueurs confondus
+//   1. tab = [] ; pour chaque compte de getAllUsers() :
+//        pour chaque partie de compte.scores :
+//          si partie.game === game -> ajouter { username: compte.username, score: partie.score, date: partie.date }
+//   2. trier du plus grand score au plus petit : tab.sort(function (a, b) { ... b.score - a.score ... })
+//   3. renvoyer tab.slice(0, n)
+//   (games.js l'appelle avec n = 5 ; home.js aussi, et il affiche en plus la date)
+
+function topScores(game, n) {
+
+  const users = getAllUsers();
+  const tab = [];
+
+  for (let i = 0; i < users.length; i++) {
+    const parties = users[i].scores;
+
+    for (let j = 0; j < parties.length; j++) {
+      if (parties[j].game === game) {
+        tab.push({
+          username: users[i].username,
+          score: parties[j].score,
+          date: parties[j].date
+        });
+      }
+    }
+  }
+
+  tab.sort(function (a, b) {
+    return b.score - a.score;
+  });
+
+  return tab.slice(0, n);
+}
