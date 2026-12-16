@@ -47,7 +47,12 @@ const GAME_NAME = "snake";
 const bestScore = document.getElementById("snake-best");
 // currentUser: the logged-in user (TEMPORARY: getUser("your email") for testing,
 //              later: requireLogin() from storage.js)
-const currentUser = getUser("test@test.com")//requireLogin();
+const currentUser = requireLogin();
+// the header shows the username of the logged-in player
+const headerUsername = document.getElementById("header-username");
+headerUsername.textContent = currentUser.firstName;
+
+const btnLogout = document.getElementById("logout-btn");
 
 // createBoard() : creates the 25 x 25 cells inside the board
 function createBoard() {
@@ -261,6 +266,14 @@ function gameOver(){
   }
 }
 
+// logOut() : ends the session and goes back to the login page
+//   1. endSession()            (from storage.js - partner)
+//   2. go to "../login/login.html"
+function logOut(){
+  endSession();
+  window.location.href = "../login/login.html";
+}
+
 // togglePause() : pauses the game, or resumes it if it is already paused
 //   1. if no game is playing -> do nothing (return)
 //   2. if the timer is running (not null) -> PAUSE:
@@ -287,6 +300,8 @@ function togglePause(){
 startBtn.addEventListener("click",startGame);
 // listen to the keyboard
 document.addEventListener("keydown",handleKey);
+
+btnLogout.addEventListener("click",logOut);
 
 createBoard();
 showBest();
