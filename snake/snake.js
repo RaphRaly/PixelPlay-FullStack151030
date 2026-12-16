@@ -41,6 +41,14 @@ const MIN_SPEED = 50;
 // the fieldset with the level radio buttons (locked during a game)
 const levelPicker = document.getElementById("snake-levels");
 
+// GAME_NAME: the name saved with each score (must be the same in the games page / leaderboard)
+const GAME_NAME = "snake";
+// the <dd> that shows the best score (id "snake-best")
+const bestScore = document.getElementById("snake-best");
+// currentUser: the logged-in user (TEMPORARY: getUser("your email") for testing,
+//              later: requireLogin() from storage.js)
+const currentUser = getUser("elyassaf7@gmail.com")//requireLogin();
+
 // createBoard() : creates the 25 x 25 cells inside the board
 function createBoard() {
   for (let i = 0; i < SIZE * SIZE; i++) {
@@ -201,6 +209,36 @@ function startGame(){
   levelPicker.disabled = true;
 }
 
+// getBestScore() : returns the best snake score of currentUser (0 if he never played)
+//   1. best = 0
+//   2. for each item of currentUser.scores:
+//        if its game is GAME_NAME AND its score is bigger than best -> best = its score
+//   3. return best
+function getBestScore() {
+  let best = 0;
+  for(const item of currentUser.scores){
+    if(item.score > best && item.game === GAME_NAME){
+      best = item.score;
+    }
+  }
+  return best;
+}
+
+// showBest() : writes the best score in the "Best" element
+function showBest() {
+  bestScore.textContent = getBestScore();
+}
+
+// saveScore() : adds the score of the game that just ended to currentUser, and saves him
+//   1. push { game: GAME_NAME, score: score, date: Date.now() } into currentUser.scores
+//   2. saveUser(currentUser)
+function saveScore() {
+  const scoersNew = {game: GAME_NAME,
+    score : score,
+    date : Date.now()}
+    currentUser.scores.push(scoersNew);
+    saveUser(currentUser);
+}
 // gameOver() : stops the game and shows the overlay with the final score
 //   1. stop the timer (clearInterval) and put timer back to null
 //   2. message: "Game over — score: X"
@@ -215,6 +253,12 @@ function gameOver(){
   overlay.hidden = false;
   startBtn.hidden = false;
   levelPicker.disabled = false;
+  const oldBest = getBestScore();
+  saveScore();
+  showBest();
+  if(score > oldBest){
+    message.textContent += " - New Record!";
+  }
 }
 
 // togglePause() : pauses the game, or resumes it if it is already paused
@@ -245,6 +289,7 @@ startBtn.addEventListener("click",startGame);
 document.addEventListener("keydown",handleKey);
 
 createBoard();
+showBest();
 resetSnake();
 placeApple();
 draw();
