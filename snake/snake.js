@@ -47,7 +47,7 @@ const GAME_NAME = "snake";
 const bestScore = document.getElementById("snake-best");
 // currentUser: the logged-in user (TEMPORARY: getUser("your email") for testing,
 //              later: requireLogin() from storage.js)
-const currentUser = getUser("elyassaf7@gmail.com")//requireLogin();
+const currentUser = getUser("test@test.com")//requireLogin();
 
 // createBoard() : creates the 25 x 25 cells inside the board
 function createBoard() {
