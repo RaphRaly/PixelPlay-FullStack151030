@@ -75,8 +75,30 @@ function showLeaderboard(game, tbody) {
 
 
 
-/* ---------- 3. Lancement ---------- */
+/* ---------- 3. Le bouton du haut ---------- */
 
+// showAccount() : l'accueil est public, mais si une session est ouverte,
+// le bouton "Log in" devient "My games" (sinon on croit être déconnecté)
+//   1. user = getCurrentUser() ; si null -> on laisse "Log in"
+//   2. sinon : texte "My games", lien vers games/games.html
+
+function showAccount() {
+
+  const user = getCurrentUser();
+  if (user === null) {
+    return;
+  }
+
+  const link = document.getElementById("account-link");
+  link.textContent = "My games";
+  link.href = "games/games.html";
+}
+
+
+
+/* ---------- 4. Lancement ---------- */
+
+showAccount();
 showStats();
 showLeaderboard("snake", document.getElementById("snake-scores"));
 showLeaderboard("2048",  document.getElementById("scores-2048"));
