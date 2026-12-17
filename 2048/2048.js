@@ -17,11 +17,7 @@
      "won"     : on vient d'atteindre 2048, l'overlay propose de continuer
      "over"    : plus aucun coup possible, l'overlay montre le score
    Les flèches ne font quelque chose que si state === "playing".
-
-   Ordre de travail conseillé :
-     A. sections 1 à 6 = le jeu de base (il faut que ça marche en premier)
-     B. section 7      = le compte (comme Elyassaf Okanin pour Snake)
-     C. sections 8 et 9 = les extras : Undo, continuer après 2048
+   
    ========================================================== */
 
 /* ---------- 1. Constantes, éléments, variables ---------- */
@@ -40,7 +36,6 @@ const scoreBox = document.getElementById("score-2048");
 const bestBox = document.getElementById("best-2048");
 const newBtn = document.getElementById("new-2048");
 const undoBtn = document.getElementById("undo-2048");
-const usernameBox = document.getElementById("header-username");
 const logOutBtn = document.getElementById("logout-btn");
 
 // les variables de la partie
@@ -536,7 +531,6 @@ startBtn.addEventListener("click", function () {
 newBtn.addEventListener("click", newGame);
 logOutBtn.addEventListener("click", logOut);
 
-usernameBox.textContent = currentUser.username;
 showScore();
 
 
@@ -549,7 +543,7 @@ showScore();
 // logOut()       : endSession() puis aller à "../login/login.html"
 //
 // Au lancement (tout en bas du fichier) :
-//   header-username = currentUser.username ; logout-btn -> logOut ; showScore()
+//   logout-btn -> logOut ; showScore()
 
 function getBestScore() {
 

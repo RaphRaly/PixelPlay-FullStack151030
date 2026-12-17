@@ -19,7 +19,6 @@
 
 /* ---------- 0. Les éléments de la page ---------- */
 
-const headerUsername = document.getElementById("header-username");
 const logoutBtn = document.getElementById("logout-btn");
 
 const profileName = document.getElementById("profile-name");
@@ -83,13 +82,11 @@ function logOut() {
 
 /* ---------- 2. Header et profil (G4, G1) ---------- */
 
-// showHeader(user) : le pseudo en haut à droite + le bouton Log out
-//   1. header-username : son textContent = user.username
-//   2. logout-btn : addEventListener("click", logOut)
+// showHeader(user) : le bouton Log out en haut à droite
+//   logout-btn : addEventListener("click", logOut)
 
 function showHeader(user) {
 
-  headerUsername.textContent = user.username;
   logoutBtn.addEventListener("click", logOut);
 }
 

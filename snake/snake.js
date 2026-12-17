@@ -48,9 +48,6 @@ const bestScore = document.getElementById("snake-best");
 
 //  requireLogin() from storage.js)
 const user = requireLogin();
-// the header shows the username of the logged-in player
-const headerUsername = document.getElementById("header-username");
-headerUsername.textContent = user.username;
 
 const btnLogout = document.getElementById("logout-btn");
 

@@ -409,33 +409,6 @@ h1, h2 {
   gap: 20px;
 }
 
-.site-nav a:not(.btn) {
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.site-nav a:not(.btn):hover,
-.site-nav a[aria-current="page"] {
-  color: var(--text);
-}
-
-.user-chip {
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.user-chip::before {
-  content: "● ";
-  color: #3ddc84;              /* green dot = logged in */
-}
-
 /* .btn-ghost: drawn with .btn-primary in section 5, dark plum fill */
 
 /* ---------- 9. Bottom color band (shared by every page) ----------
