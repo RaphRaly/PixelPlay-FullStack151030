@@ -126,7 +126,13 @@ function step() {
     return false;
   snake.unshift(newHead);
   if(newHead.row === apple.row && newHead.col === apple.col){
-    score++;
+    const lev = getLevel();
+    if(lev === "easy")
+       score++;
+    if(lev === "normal")
+       score += 2;
+    if(lev === "hard")
+       score += 3;
     showScore.textContent = score;
     placeApple();
     speedUp();
