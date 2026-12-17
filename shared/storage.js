@@ -154,10 +154,18 @@ function requireLogin(){
   const user = getCurrentUser();
 
   if (user === null){
-    window.location.href = "../login/login.html";
+    window.location.replace("../login/login.html");
     return null;
 
   }
+
+  // bouton Retour : Chrome réveille la page depuis son cache (bfcache) sans relancer
+  // les scripts, donc on revérifie la session à chaque affichage de la page
+  window.addEventListener("pageshow", function () {
+    if (getSession() === null) {
+      window.location.replace("../login/login.html");
+    }
+  });
 
   setInterval(function () {
     if (getSession() === null) {
