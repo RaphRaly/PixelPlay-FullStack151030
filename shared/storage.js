@@ -7,7 +7,7 @@
    {
      email, username, password,          // identifiants (J2, J3)
      firstName, lastName, birthDate,     // infos perso (inscription)
-     createdAt, lastLogin,               // dates en millisecondes (Date.now())
+     createdAt, lastLogin, currentLogin               // dates en millisecondes (Date.now())
      failedAttempts, lockedUntil,        // blocage après 3 essais ratés
      scores: [ { game, score, date } ]   // toutes ses parties (J6 A)
    }
@@ -197,7 +197,7 @@ function requireLogin(){
 
 function formatDate(ms) {
 
-  if (ms === undefined || ms === 0) {
+  if (ms === undefined || ms === 0 || ms === null) {
     return "—";
   }
 

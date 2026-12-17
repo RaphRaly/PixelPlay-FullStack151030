@@ -20,7 +20,7 @@
 
    Ordre de travail conseillé :
      A. sections 1 à 6 = le jeu de base (il faut que ça marche en premier)
-     B. section 7      = le compte (comme Eliassaf pour Snake)
+     B. section 7      = le compte (comme Elyassaf Okanin pour Snake)
      C. sections 8 et 9 = les extras : Undo, continuer après 2048
    ========================================================== */
 

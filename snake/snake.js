@@ -45,12 +45,12 @@ const levelPicker = document.getElementById("snake-levels");
 const GAME_NAME = "snake";
 // the <dd> that shows the best score (id "snake-best")
 const bestScore = document.getElementById("snake-best");
-// currentUser: the logged-in user (TEMPORARY: getUser("your email") for testing,
-//              later: requireLogin() from storage.js)
-const currentUser = requireLogin();
+
+//  requireLogin() from storage.js)
+const user = requireLogin();
 // the header shows the username of the logged-in player
 const headerUsername = document.getElementById("header-username");
-headerUsername.textContent = currentUser.firstName;
+headerUsername.textContent = user.username;
 
 const btnLogout = document.getElementById("logout-btn");
 
@@ -214,14 +214,14 @@ function startGame(){
   levelPicker.disabled = true;
 }
 
-// getBestScore() : returns the best snake score of currentUser (0 if he never played)
+// getBestScore() : returns the best snake score of username (0 if he never played)
 //   1. best = 0
-//   2. for each item of currentUser.scores:
+//   2. for each item of username.scores:
 //        if its game is GAME_NAME AND its score is bigger than best -> best = its score
 //   3. return best
 function getBestScore() {
   let best = 0;
-  for(const item of currentUser.scores){
+  for(const item of user.scores){
     if(item.score > best && item.game === GAME_NAME){
       best = item.score;
     }
@@ -234,15 +234,15 @@ function showBest() {
   bestScore.textContent = getBestScore();
 }
 
-// saveScore() : adds the score of the game that just ended to currentUser, and saves him
-//   1. push { game: GAME_NAME, score: score, date: Date.now() } into currentUser.scores
-//   2. saveUser(currentUser)
+// saveScore() : adds the score of the game that just ended to username, and saves him
+//   1. push { game: GAME_NAME, score: score, date: Date.now() } into username.scores
+//   2. saveUser(username)
 function saveScore() {
-  const scoersNew = {game: GAME_NAME,
+  const newScore = {game: GAME_NAME,
     score : score,
     date : Date.now()}
-    currentUser.scores.push(scoersNew);
-    saveUser(currentUser);
+    user.scores.push(newScore);
+    saveUser(user);
 }
 // gameOver() : stops the game and shows the overlay with the final score
 //   1. stop the timer (clearInterval) and put timer back to null

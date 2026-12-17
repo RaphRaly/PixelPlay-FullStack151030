@@ -143,7 +143,8 @@ function handleLogin(event){
     }
     user.failedAttempts = 0;
     user.lockedUntil = 0;
-    user.lastLogin = Date.now();
+    user.lastLogin = user.currentLogin;
+    user.currentLogin = Date.now();
     saveUser(user);
     startSession(user.email,loginRemember.checked);
     window.location.href = "../games/games.html";

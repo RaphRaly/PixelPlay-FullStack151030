@@ -294,6 +294,7 @@ function handleSubmit(event) {
       lastName : lastNameInput.value.trim() ,
       birthDate : birthDateInput.value ,
       createdAt : Date.now() ,
+      currentLogin :null ,
       lastLogin :null ,
       failedAttempts : 0 ,
       lockedUntil : 0 ,
