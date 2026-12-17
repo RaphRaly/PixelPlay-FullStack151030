@@ -35,7 +35,6 @@ const overlay = document.getElementById("overlay-2048");
 const message = document.getElementById("message-2048");
 const startBtn = document.getElementById("start-2048");
 const continueBox = document.getElementById("continue-2048");
-const continueDouble = document.getElementById("continue-double");
 const continueFours = document.getElementById("continue-fours");
 const scoreBox = document.getElementById("score-2048");
 const bestBox = document.getElementById("best-2048");
@@ -221,7 +220,7 @@ function slideRow(row) {
 //   4. si rien n'a bougé -> return, SANS nouvelle tuile
 //        (comparer : JSON.stringify(before) === JSON.stringify(grid))
 //   5. previous = { grid: before, score: oldScore } ; activer Undo (undoBtn.disabled = false)
-//   6. addRandomTile() ; en mode "double", une 2e fois
+//   6. addRandomTile()
 //   7. render(), showScore()
 //   8. si !hasWon ET la grille contient WIN_VALUE -> reachWin()
 //      sinon si !canMove() -> gameOver()
@@ -283,11 +282,8 @@ function move(direction) {
   previous = { grid: before, score: oldScore };
   undoBtn.disabled = false;
 
-  // 6. une tuile neuve (deux en mode "double")
+  // 6. une tuile neuve
   addRandomTile();
-  if (mode === "double") {
-    addRandomTile();
-  }
 
   // 7. redessiner
   render();
@@ -642,8 +638,7 @@ function reachWin() {
 // continueGame(newMode) : le joueur choisit comment ça devient plus dur
 //   1. mode = newMode ; state = "playing"
 //   2. cacher le bloc continue et l'overlay
-//   Clics : continue-double -> continueGame("double")
-//           continue-fours  -> continueGame("fours")
+//   Clic : continue-fours -> continueGame("fours")
 
 function continueGame(newMode) {
 
@@ -653,10 +648,6 @@ function continueGame(newMode) {
   continueBox.hidden = true;
   overlay.hidden = true;
 }
-
-continueDouble.addEventListener("click", function () {
-  continueGame("double");
-});
 
 continueFours.addEventListener("click", function () {
   continueGame("fours");
